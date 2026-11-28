@@ -1,0 +1,47 @@
+// .devcontainer/devcontainer.json
+{
+  "name": "p330re",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+
+  // Ensure UID/GID in the container match the Unraid `nobody`/`users` share owner
+  "updateRemoteUserUID": true,
+
+  // Keeps the container alive without a terminal while agents run
+  "overrideCommand": true,
+
+  // Custom labels let your User Scripts prune job distinguish p330re containers
+  "runArgs": [
+    "--name", "p330re-dev",
+    "--label", "maintenance.purpose=devcontainer",
+    "--label", "maintenance.project=p330re",
+    "--label", "maintenance.tier=reverse-engineering",
+    "--cap-add=SYS_PTRACE",
+    "--security-opt", "seccomp=unconfined"
+  ],
+
+  // VS Code / VSCodium extensions — installed into the container's remote host
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "saoudrizwan.claude-dev",
+        "ms-python.python",
+        "ms-vscode.cpptools",
+        "vadimcn.vscode-lldb",
+        "GitHub.copilot",
+        "GitHub.copilot-chat"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "files.eol": "\n"
+      }
+    }
+  },
+
+  // Runs once after the container is created; seeds tool wrappers and MCP config
+  "postCreateCommand": "bash .devcontainer/postCreate.sh"
+}

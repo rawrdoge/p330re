@@ -1,0 +1,64 @@
+[
+  {
+    "base_hex": "0x450",
+    "eclass": 1,
+    "data": 1,
+    "type": 2,
+    "machine": 8,
+    "entry": 2147549184,
+    "phoff": 52,
+    "shoff": 1230252,
+    "flags": 1879052289,
+    "phnum": 4,
+    "shnum": 44,
+    "shstrndx": 41,
+    "problems": []
+  },
+  {
+    "base_hex": "0x7542bc",
+    "eclass": 1,
+    "data": 1,
+    "type": 2,
+    "machine": 8,
+    "entry": 2147485184,
+    "phoff": 52,
+    "shoff": 0,
+    "flags": 1879052289,
+    "phnum": 1,
+    "shnum": 0,
+    "shstrndx": 127,
+    "problems": [
+      "ph[0] file range exceeds image: 0x754310+0xc9c2e359=0xca382669 > 0x4d80120"
+    ]
+  },
+  {
+    "base_hex": "0x806da0",
+    "eclass": 1,
+    "data": 1,
+    "type": 2,
+    "machine": 8,
+    "entry": 2147485184,
+    "phoff": 52,
+    "shoff": 0,
+    "flags": 1879052289,
+    "phnum": 1,
+    "shnum": 0,
+    "shstrndx": 127,
+    "problems": []
+  },
+  {
+    "base_hex": "0x80b424",
+    "eclass": 1,
+    "data": 1,
+    "type": 2,
+    "machine": 8,
+    "entry": 2147485184,
+    "phoff": 52,
+    "shoff": 0,
+    "flags": 1879052289,
+    "phnum": 2,
+    "shnum": 0,
+    "shstrndx": 127,
+    "problems": []
+  }
+]
