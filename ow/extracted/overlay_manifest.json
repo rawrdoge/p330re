@@ -1,0 +1,75 @@
+{
+  "title": "Nikon P330 HCE Overlay Manifest",
+  "firmware": {
+    "path": "p330_from_official_updater.bin",
+    "sha256": "39753e54e95d8eeb32ee1d4fff00d285571fe9b4a8ed18b6a54bab08c5aaa518",
+    "size": 81264928
+  },
+  "overlay_search": {
+    "result": "FOUND",
+    "confidence": "HIGH",
+    "summary": "Overlay PRESENT in firmware as two components: extended executable + encrypted region",
+    "components": [
+      {
+        "name": "Extended Executable",
+        "file_offset": "0xA7F34",
+        "file_end": "0x13ED3D8",
+        "size_mb": 19.6,
+        "function_prologues": 566,
+        "type": "Raw MIPS executable (no ELF header)",
+        "contains": ["InflateElfStream", "CreateInflater", "HCE callbacks", "Module loader (.mod)", "I43 monitor"],
+        "runtime_mapping": "Inferred 0x8013B938+ or 0xC0C00000+"
+      },
+      {
+        "name": "Encrypted Overlay (InflateProcessor)",
+        "file_offset": "0x2410000",
+        "file_end": "0x4CB0000",
+        "size_mb": 40.6,
+        "entropy": 7.81,
+        "type": "Encrypted/compressed firmware blob",
+        "contains": ["IP_Config", "IP_Execute", "IP_SubmitJob", "InflatingStream*"],
+        "runtime_mapping": "0xC0C00000+ (PADDR) / 0x804F093C+ (KSEG0 alias)",
+        "jal_trampoline": "0x804F093C (file 0x4E209C)"
+      },
+      {
+        "name": "Symbol Table",
+        "file_offset": "0x2000000",
+        "file_end": "0x23FF900",
+        "size_mb": 4.0,
+        "type": "Compiler symbol table (nm format)",
+        "contains": "Overlay function addresses (0xC00xxxxx format)"
+      }
+    ],
+    "searched_regions": [
+      "Extended executable region (0xA7F34-0x13ED3D8)",
+      "Encrypted overlay region (0x2410000-0x4CB0000)",
+      "Symbol table region (0x2000000-0x23FF900)",
+      "Function pointer table (0x1D6B214)",
+      "JAL trampoline to encrypted overlay (0x804F093C)"
+    ],
+    "previous_result": "NOT_FOUND (based on ELF-only search)",
+    "correction": "Overlay uses custom raw executable + encrypted blob format, not ELF"
+  },
+  "function_pointer_table": {
+    "offset": "0x1D6B214",
+    "overlay_entries": [
+      {"table_offset": "0x1D6B20C", "value": "0xC8FBD9DC", "known_function": false},
+      {"table_offset": "0x1D6B214", "value": "0xC0DFC6E4", "known_function": "InflateElfStream"},
+      {"table_offset": "0x1D6B218", "value": "0xCCDBF9CC", "known_function": false}
+    ]
+  },
+  "hce_entry_point": {
+    "address": "0x80000600",
+    "in_firmware": false,
+    "in_pt_load": false,
+    "likely_location": "scratchpad/overlay",
+    "references_in_firmware": ["0x202928", "0x20298C", "0x360328", "0x7542D4", "0x806DB8", "0x80B43C", "0x1C14444", "0x1C39798"]
+  },
+  "recommendations": [
+    "Decrypt 40.6 MB encrypted region (0x2410000-0x4CB0000) to extract InflateProcessor",
+    "Parse 19.6 MB extended executable (0xA7F34-0x13ED3D8) for function boundaries",
+    "Extract symbol table (0x2000000-0x23FF900) for function address mapping",
+    "Analyze function pointer table (0x1D6B214) for overlay entry points",
+    "Trace JAL trampoline at 0x804F093C into encrypted region"
+  ]
+}

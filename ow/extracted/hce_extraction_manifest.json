@@ -1,0 +1,120 @@
+{
+  "firmware": {
+    "path": "p330_from_official_updater.bin",
+    "sha256": "39753e54e95d8eeb32ee1d4fff00d285571fe9b4a8ed18b6a54bab08c5aaa518",
+    "size": 81264928
+  },
+  "hce_elf": {
+    "file_offset": "0x80b424",
+    "entry_point": "0x80000600",
+    "program_headers": [
+      {
+        "type": "0x00000001",
+        "file_offset": "0x00000074",
+        "vaddr": "0x809ac380",
+        "paddr": "0xc09ac380",
+        "filesz": "0x002715bc (2,561,468)",
+        "memsz": "0x00889400 (8,950,784)",
+        "flags": "0x00000005",
+        "align": "0x00000008"
+      },
+      {
+        "type": "0x00000001",
+        "file_offset": "0x00271630",
+        "vaddr": "0x81235780",
+        "paddr": "0xc1235780",
+        "filesz": "0x00069bf0 (433,136)",
+        "memsz": "0x000a67ac (681,900)",
+        "flags": "0x00000006",
+        "align": "0x00000020"
+      }
+    ]
+  },
+  "segments": [
+    {
+      "name": "hce_code",
+      "file_offset": "0x80b498",
+      "elf_metadata": {
+        "type": "0x00000001",
+        "file_offset": "0x00000074",
+        "vaddr": "0x809ac380",
+        "paddr": "0xc09ac380",
+        "filesz": "0x002715bc (2,561,468)",
+        "memsz": "0x00889400 (8,950,784)",
+        "flags": "0x00000005",
+        "align": "0x00000008"
+      },
+      "segment_header": {
+        "type": "0x00000002",
+        "word1": "0x0000b014 (45,076)",
+        "word2": "0x00002100 (8,448)",
+        "word3": "0x007805d0 (7,865,808)",
+        "word4": "0x00069001 (430,081)",
+        "word5": "0x00012840 (75,840)",
+        "word6": "0x0000080f (2,063)",
+        "word7": "0x0002bbd0 (179,152)"
+      },
+      "compressed_size": "0x27159c (2,561,436)",
+      "compressed_sha256": "ddc50b7db7a646e0df25cd944d427f4affc18f2cb155b8cbbc24703dd1572f74",
+      "header_sha256": "3be52dd1310943ef70a4696376232f2e925a8a181d59d854b48740d2ae2a3696",
+      "notes": {
+        "compression_ratio": "3.49:1",
+        "header_size": 32,
+        "header_words": 8,
+        "decompression": "Requires hardware InflateProcessor overlay (IP_Config/IP_Execute/IP_SubmitJob)"
+      }
+    },
+    {
+      "name": "hce_data",
+      "file_offset": "0xa7ca54",
+      "elf_metadata": {
+        "type": "0x00000001",
+        "file_offset": "0x00271630",
+        "vaddr": "0x81235780",
+        "paddr": "0xc1235780",
+        "filesz": "0x00069bf0 (433,136)",
+        "memsz": "0x000a67ac (681,900)",
+        "flags": "0x00000006",
+        "align": "0x00000020"
+      },
+      "segment_header": {
+        "type": "0x00000002",
+        "word1": "0x0000af68 (44,904)",
+        "word2": "0x00002480 (9,344)",
+        "word3": "0x008c05d4 (9,176,532)",
+        "word4": "0x0001b004 (110,596)",
+        "word5": "0x0000080f (2,063)",
+        "word6": "0x0000080f (2,063)",
+        "word7": "0x0000080f (2,063)"
+      },
+      "compressed_size": "0x69bd0 (433,104)",
+      "compressed_sha256": "a6dc55fd7ae89c68473a6d77062c8ba7b77c80dbaa37178e50d5a721d3317e6b",
+      "header_sha256": "f7a56f758260746f50e71b15799cb651be046b723c32c79f1aa223b4336f439d",
+      "notes": {
+        "compression_ratio": "1.57:1",
+        "header_size": 32,
+        "header_words": 8,
+        "decompression": "Requires hardware InflateProcessor overlay (IP_Config/IP_Execute/IP_SubmitJob)"
+      }
+    }
+  ],
+  "extraction_notes": {
+    "format": "HCE type 0x02 compressed segments",
+    "header_size": 32,
+    "header_words": 8,
+    "decompression": "Requires hardware InflateProcessor overlay (IP_Config/IP_Execute/IP_SubmitJob)",
+    "status": "Compressed segments extracted; decompression requires hardware accelerator overlay",
+    "inflater_symbols": [
+      "CreateInflater @ 0xC00A009C (overlay)",
+      "InflateElfStream @ 0xC00A0130 (overlay)",
+      "InflateProcessorCreate, IP_Config, IP_Execute, IP_SubmitJob",
+      "InflatingStreamCreate/Decode/GetStatus/Destroy"
+    ],
+    "inflater_code_location": "Overlay region (0xC0C00000+), InflateStreamData.c at candidate 0x2D0A88",
+    "corrections_from_audit": {
+      "cop2_instructions": "DISPROVEN \u2014 were LWR/LWL/SWR (standard MIPS unaligned load/store)",
+      "c00ccdb0_register": "DISPROVEN \u2014 computed constant (0xC00D0000 - 12880) stored to stack",
+      "elf_vs_header_metadata": "SEPARATED \u2014 ELF p_memsz authoritative for mapping; header words are format metadata"
+    }
+  }
+}
