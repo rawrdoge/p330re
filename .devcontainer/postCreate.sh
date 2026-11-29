@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # .devcontainer/postCreate.sh
+unset GIT_ASKPASS
 set -euo pipefail
 
 echo "=== p330re devcontainer post-create ==="

@@ -11,6 +11,7 @@
 # redistributable. Uncomment the last line only if you decide
 # the exact firmware hash must travel with the repo.
 # ------------------------------------------------------------
+organize.py
 *.bin
 *.exe
 *.fw
