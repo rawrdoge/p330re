@@ -1,9 +1,8 @@
 # ============================================================
 # p330re — gitignore
-# Committed: source, .devcontainer/, scripts/, tools/, docs/
+# Committed: source, scripts/, tools/, docs/
 # Ignored:  firmware blobs, extraction output, Ghidra DBs, logs
 # ============================================================
-.devcontainer/
 # ------------------------------------------------------------
 # Firmware binaries — never commit these.
 # The official blob is F-P330-V11W.exe and is ~hundreds of MB.
@@ -89,8 +88,7 @@ secrets/
 *.crt
 
 # ------------------------------------------------------------
-# Editor / IDE — per-developer; team config lives in
-# .devcontainer/devcontainer.json customizations
+# Editor / IDE — per-developer
 # ------------------------------------------------------------
 .vscode/
 .idea/
@@ -130,3 +128,4 @@ _r6_regen.bin
 fw_prog.json
 # python
 *.pyc
+.devcontainer/
