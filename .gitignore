@@ -3,7 +3,7 @@
 # Committed: source, .devcontainer/, scripts/, tools/, docs/
 # Ignored:  firmware blobs, extraction output, Ghidra DBs, logs
 # ============================================================
-.devcontainer
+.devcontainer/
 # ------------------------------------------------------------
 # Firmware binaries — never commit these.
 # The official blob is F-P330-V11W.exe and is ~hundreds of MB.
