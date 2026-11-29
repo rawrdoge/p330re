@@ -120,3 +120,12 @@ Desktop.ini
 !F-P330-V11W.exe
 !p330_unmodified_firmware.bin
 !p330_from_official_updater.bin
+# local-only full images (canonical hashes in images.manifest.json)
+images/
+regen_candidate.bin*
+regen_keys.npz
+_r6_regen.bin
+*.part
+fw_prog.json
+# python
+*.pyc

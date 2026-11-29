@@ -1,0 +1,20 @@
+{
+ "note": "Canonical hashes. Full images are local-only (gitignored). Verify before use.",
+ "images": {
+  "p330_unmodified_firmware.bin": {
+   "sha256": "97a7275688c2ae3db879591ac2c4937c1f9292518fd8d6da5d96ba6dbbb475a3",
+   "size": 81264928,
+   "role": "original encrypted firmware"
+  },
+  "p330_from_official_updater.bin": {
+   "sha256": "39753e54e95d8eeb32ee1d4fff00d285571fe9b4a8ed18b6a54bab08c5aaa518",
+   "size": 81264928,
+   "role": "decrypted candidate (experimental, not boot-validated)"
+  },
+  "F-P330-V11W.exe": {
+   "sha256": "9a0e8bf8b11bc068e128eb059dbce393352ef2394f87988a0b0392be57a5f74b",
+   "size": 74552920,
+   "role": "PC updater"
+  }
+ }
+}
