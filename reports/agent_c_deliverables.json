@@ -1,0 +1,15 @@
+{
+  "deliverables": [
+    "/opt/data/p330-research/reports/HCE_CALLBACK_MAP.md",
+    "/opt/data/p330-research/reports/MONITOR_PROTOCOL.md",
+    "/opt/data/p330-research/reports/monitor_command_structs.h",
+    "/opt/data/p330-research/reports/monitor_response_structs.h",
+    "/opt/data/p330-research/reports/monitor_client.py",
+    "/opt/data/p330-research/reports/test_monitor_protocol.py"
+  ],
+  "hce_callback_map_path": "/opt/data/p330-research/reports/HCE_CALLBACK_MAP.md",
+  "monitor_protocol_path": "/opt/data/p330-research/reports/MONITOR_PROTOCOL.md",
+  "structs_header_path": "/opt/data/p330-research/reports/monitor_command_structs.h",
+  "client_skeleton_path": "/opt/data/p330-research/reports/monitor_client.py",
+  "test_path": "/opt/data/p330-research/reports/test_monitor_protocol.py"
+}

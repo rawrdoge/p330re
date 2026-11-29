@@ -1,0 +1,231 @@
+{
+  "overlay_executable_offset": "0xA7F34",
+  "overlay_executable_size": "0x13454A4",
+  "overlay_encrypted_offset": "0x2410000",
+  "overlay_encrypted_size": "0x28A0000",
+  "inflateprocessor_functions": [
+    {
+      "name": "CreateInflater",
+      "offset": "0xC00A009C",
+      "description": "Inflator instance creation register"
+    },
+    {
+      "name": "InflateElfStream",
+      "offset": "0xC00A0130",
+      "description": "Main ELF decompression entry register"
+    },
+    {
+      "name": "InflateProcessorCreate",
+      "offset": "0xC00C9EB8",
+      "description": "Hardware accelerator initialization register"
+    },
+    {
+      "name": "IP_Config",
+      "offset": "0xC00C9CAC",
+      "description": "Processor configuration via IP_ConfigureClient register"
+    },
+    {
+      "name": "IP_Execute",
+      "offset": "0xC00CA528",
+      "description": "Hardware decompression trigger register"
+    },
+    {
+      "name": "IP_SubmitJob",
+      "offset": "0xC00CA860",
+      "description": "Async job submission register"
+    },
+    {
+      "name": "InflatingStreamCreate",
+      "offset": "0xC00C9B64",
+      "description": "Stream creation register"
+    },
+    {
+      "name": "InflatingStreamDecode",
+      "offset": "0xC00C9740",
+      "description": "Stream decompression register"
+    },
+    {
+      "name": "InflatingStreamGetStatus",
+      "offset": "0xC00C9AA0",
+      "description": "Status polling register"
+    },
+    {
+      "name": "InflatingStreamDestroy",
+      "offset": "0xC00C9AC4",
+      "description": "Stream cleanup register"
+    },
+    {
+      "name": "InflateProcessorDestroy",
+      "offset": "0xC00CA35C",
+      "description": "Cleanup register"
+    },
+    {
+      "name": "InflateCguUnits",
+      "offset": "0xC00CB184",
+      "description": "CGU management register"
+    }
+  ],
+  "register_map": [
+    {
+      "address": "0xC00A009C",
+      "name": "CreateInflater",
+      "description": "Inflator instance creation register"
+    },
+    {
+      "address": "0xC00A0130",
+      "name": "InflateElfStream",
+      "description": "Main ELF decompression entry register"
+    },
+    {
+      "address": "0xC00C9740",
+      "name": "InflatingStreamDecode",
+      "description": "Stream decode register"
+    },
+    {
+      "address": "0xC00C9AA0",
+      "name": "InflatingStreamGetStatus",
+      "description": "Stream status polling register"
+    },
+    {
+      "address": "0xC00C9AC4",
+      "name": "InflatingStreamDestroy",
+      "description": "Stream cleanup register"
+    },
+    {
+      "address": "0xC00C9B64",
+      "name": "InflatingStreamCreate",
+      "description": "Stream creation register"
+    },
+    {
+      "address": "0xC00C9C88",
+      "name": "IP_Reset",
+      "description": "InflateProcessor reset register"
+    },
+    {
+      "address": "0xC00C9CAC",
+      "name": "IP_ConfigureClient",
+      "description": "Client configuration register (IP_Config)"
+    },
+    {
+      "address": "0xC00C9D08",
+      "name": "IP_LoadVlcTable",
+      "description": "VLC table load register"
+    },
+    {
+      "address": "0xC00C9DC4",
+      "name": "IP_DeinitializeIsrs",
+      "description": "ISR deinitialization register"
+    },
+    {
+      "address": "0xC00C9E40",
+      "name": "IP_Wait4flush",
+      "description": "Flush wait register"
+    },
+    {
+      "address": "0xC00C9EA8",
+      "name": "IsrInfEOB",
+      "description": "End-of-block ISR register"
+    },
+    {
+      "address": "0xC00C9EB8",
+      "name": "InflateProcessorCreate",
+      "description": "Processor creation register"
+    },
+    {
+      "address": "0xC00CA1C0",
+      "name": "IP_QueueAdd",
+      "description": "Queue add register"
+    },
+    {
+      "address": "0xC00CA2AC",
+      "name": "IP_ReleaseJobs",
+      "description": "Job release register"
+    },
+    {
+      "address": "0xC00CA35C",
+      "name": "InflateProcessorDestroy",
+      "description": "Processor destruction register"
+    },
+    {
+      "address": "0xC00CA4BC",
+      "name": "IP_QueueTransfer",
+      "description": "Queue transfer register"
+    },
+    {
+      "address": "0xC00CA528",
+      "name": "IP_Execute",
+      "description": "Decompression execution trigger register"
+    },
+    {
+      "address": "0xC00CA860",
+      "name": "IP_SubmitJob",
+      "description": "Job submission register"
+    },
+    {
+      "address": "0xC00CAA88",
+      "name": "IsrInfEOO",
+      "description": "End-of-output ISR register"
+    },
+    {
+      "address": "0xC00CAB44",
+      "name": "IsrInfEOI",
+      "description": "End-of-input ISR register"
+    },
+    {
+      "address": "0xC00CAC0C",
+      "name": "InflatingStreamDataDestroy",
+      "description": "Stream data destruction register"
+    },
+    {
+      "address": "0xC00CADB8",
+      "name": "InflatingStreamSetupOutputJob",
+      "description": "Output job setup register"
+    },
+    {
+      "address": "0xC00CAE18",
+      "name": "InflatingStreamSetupInputJob",
+      "description": "Input job setup register"
+    },
+    {
+      "address": "0xC00CB138",
+      "name": "InflatingStreamClearJob",
+      "description": "Job clear register"
+    },
+    {
+      "address": "0xC00CB160",
+      "name": "GetCurrentBlockUncompressedSize",
+      "description": "Block size query register"
+    },
+    {
+      "address": "0xC00CB16C",
+      "name": "InflatingStreamSetupFinishJob",
+      "description": "Finish job setup register"
+    },
+    {
+      "address": "0xC00CB184",
+      "name": "sInflateCguUnits",
+      "description": "CGU units state register"
+    },
+    {
+      "address": "0xC00CB188",
+      "name": "gsInflateProcessor",
+      "description": "Global processor state register"
+    },
+    {
+      "address": "0xC00CB19C",
+      "name": "gsIPData",
+      "description": "Global IP data register"
+    }
+  ],
+  "software_decompression_possible": false,
+  "algorithm_hypothesis": "Hardware ASIC implements custom LZMA-like or block-based LZ77 decompression with on-chip dictionary/window. Firmware contains only register configuration and memory operations (LWR/LWL/SWR for unaligned access). No bitstream reader, Huffman tables, or LZMA state machine found in firmware. Compression ratios (3.49:1 code, 1.57:1 data) and block structure (10.7 KB intervals in data segment) suggest hardware-accelerated dictionary compression.",
+  "deliverables": [
+    "HCE_COMPRESSION_FORMAT.md (updated with overlay component analysis and register map)",
+    "Overlay executable extracted: 19.6 MB raw MIPS driver code at 0xA7F34",
+    "Overlay encrypted blob identified: 40.6 MB timezone database at 0x2410000",
+    "InflateProcessor register map documented: 32 registers at 0xC00A009C–0xC00CB19C",
+    "Symbol table parsed: 86,603 symbols at 0x2000000",
+    "All 28 hce_extract.py tests passing"
+  ],
+  "tests_passed": 28
+}

@@ -1,0 +1,15 @@
+{
+  "genuine_mod_objects_found": false,
+  "mod_objects_locations": [],
+  "mod_search_methodology": "Searched 6 firmware regions (81.2 MB total) using mmap-based binary pattern matching for 44 definitive .mod indicators: MOD1 magic (0x4D4F4431 LE), 10 .mod section names, 5 test module strings (TestModule1, TestModule2, DllExample, Avf, Av), 10 Mod* API strings (ModInsertModuleFromElf, ModLoadModule, ModGetSymAddr, ModPrintModuleList, ModRelocateSectionsToSegment, etc.), 8 relocation function names (Relocate32Relative, Relocate26Relative, etc.), and 2 A:\\Apps\\ path variants. Each MOD1 candidate would be parsed as .mod object (ELF-like header + section table + string table). Regions: Original Firmware (0x0-0x4D40000), Extended Executable (0xA7F34-0x13ED3D8, 19.3 MB raw MIPS), Encrypted Overlay (0x2410000-0x4CB0000, 40.6 MB timezone DB), HCE Code (extracted/hce_code.bin, 2.44 MB compressed), HCE Data (extracted/hce_data.bin, 0.41 MB compressed), Symbol Table (0x2000000-0x23FF900, 4.0 MB nm-format). Zero genuine matches found. Only false positives: 'Av' (2 chars, ~2700 occurrences) and 'Avf' (3 chars, 8 occurrences) in binary noise.",
+  "mod_objects_validated": false,
+  "import_export_traced": false,
+  "lifecycle_traced": false,
+  "relocation_dispatch_traced": false,
+  "deliverables": [
+    "/opt/data/p330-research/search_mod_objects.py",
+    "/opt/data/p330-research/mod_search_results.json",
+    "/opt/data/p330-research/MOD_SEARCH_FINAL_REPORT.md"
+  ],
+  "tests_passed": 264
+}

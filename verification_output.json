@@ -1,0 +1,126 @@
+{
+  "rejected_matches": [
+    "CreateInflater - string only in post-HCE data region (0x1D66BC1), not executable code",
+    "InflateElfStream - string only in post-HCE data region (0x1D66BE0), implementation at 0x80DFC6E4 is encrypted (entropy 7.17)",
+    "InflateProcessorCreate - string only in post-HCE data region (0x1D6B445)",
+    "IP_Config - string only in post-HCE data region (0x1D6B3D6)",
+    "IP_Execute - string only in post-HCE data region (0x1D6B4BB)",
+    "IP_SubmitJob - string only in post-HCE data region (0x1D6B4C6)",
+    "InflatingStreamCreate - string only in post-HCE data region (0x1D6B3C0)",
+    "InflatingStreamDecode - string only in post-HCE data region (0x1D6B37A)",
+    "InflatingStreamGetStatus - string only in post-HCE data region (0x1D6B390)",
+    "InflatingStreamDestroy - string only in post-HCE data region (0x1D6B3A9)",
+    "InflateProcessorDestroy - string only in post-HCE data region (0x1D6B492)",
+    "InflateCguUnits - string only in post-HCE data region (0x1D6B5DC)",
+    "gzip magic (0x1F8B) at 0x3A63FD/0x409BCC - in high-entropy data, not code",
+    "zlib magic (0x789C) at 0x158A84/0x32351C/0x3D7C43 - in zero-padding or high-entropy data, not code",
+    "lzma properties (0x5D0000) at 99 locations - in data, not executable code",
+    "CRC32 polynomial (0xEDB88320) - NOT FOUND anywhere in firmware",
+    "deflate/inflate algorithm strings - only generic words (msg, state, window, etc.) in data sections"
+  ],
+  "software_decompression_callable": false,
+  "verified_code_references": [
+    {
+      "call_site_offset": "0x2D0A94",
+      "caller_pt_load_valid": false,
+      "instruction_correctly_decoded": true,
+      "target_address": "0x804F093C"
+    },
+    {
+      "call_site_offset": "0x2D0AB4",
+      "caller_pt_load_valid": false,
+      "instruction_correctly_decoded": true,
+      "target_address": "0x804F093C"
+    },
+    {
+      "call_site_offset": "0x2D0ADC",
+      "caller_pt_load_valid": false,
+      "instruction_correctly_decoded": true,
+      "target_address": "0x800CB7F8"
+    },
+    {
+      "call_site_offset": "0x2D0B40",
+      "caller_pt_load_valid": false,
+      "instruction_correctly_decoded": true,
+      "target_address": "0x800CB414"
+    },
+    {
+      "call_site_offset": "0x2D0DB4",
+      "caller_pt_load_valid": false,
+      "instruction_correctly_decoded": true,
+      "target_address": "0x800CB574"
+    },
+    {
+      "call_site_offset": "0xBCF58 (data table entry)",
+      "caller_pt_load_valid": true,
+      "instruction_correctly_decoded": true,
+      "target_address": "0x80001630"
+    }
+  ],
+  "verified_mmio_accesses": [
+    {
+      "access_type": "LW/SW via LUI 0xC009",
+      "address": "0xC008B344",
+      "address_in_device_space": true,
+      "call_site_offset": "0x205B2C",
+      "instruction_correctly_decoded": true
+    },
+    {
+      "access_type": "LW/SW via LUI 0xC009",
+      "address": "0xC008B348",
+      "address_in_device_space": true,
+      "call_site_offset": "0x205B34",
+      "instruction_correctly_decoded": true
+    },
+    {
+      "access_type": "LW/SW via LUI 0xC002",
+      "address": "0xC0026B20",
+      "address_in_device_space": true,
+      "call_site_offset": "0x205DC0",
+      "instruction_correctly_decoded": true
+    },
+    {
+      "access_type": "LW/SW via LUI 0xC00A",
+      "address": "0xC00A1D78",
+      "address_in_device_space": true,
+      "call_site_offset": "0x205FF4",
+      "instruction_correctly_decoded": true
+    },
+    {
+      "access_type": "LW/SW via LUI 0xC00D",
+      "address": "0xC00D13E4",
+      "address_in_device_space": true,
+      "call_site_offset": "0x20634C",
+      "instruction_correctly_decoded": true
+    },
+    {
+      "access_type": "LW/SW via LUI 0xC001",
+      "address": "0xC0010978",
+      "address_in_device_space": true,
+      "call_site_offset": "0x21433C",
+      "instruction_correctly_decoded": true
+    },
+    {
+      "access_type": "LW/SW via LUI 0xC00C",
+      "address": "0xC00C14A8",
+      "address_in_device_space": true,
+      "call_site_offset": "0x2BECE8",
+      "instruction_correctly_decoded": true
+    },
+    {
+      "access_type": "LW/SW via LUI 0xC00D (0xC00CCDB0 computed)",
+      "address": "0xC00D0028 (stack, NOT device register)",
+      "address_in_device_space": false,
+      "call_site_offset": "0x2D0AE4",
+      "instruction_correctly_decoded": true
+    }
+  ],
+  "verification_answers": {
+    "file_offsets_valid": true,
+    "code_references_inside_pt_load": false,
+    "instructions_correctly_decoded": true,
+    "mmio_addresses_in_device_space": true,
+    "symbol_matches_could_be_data": true,
+    "strongest_alternative": "InflateProcessor is a hardware accelerator (ASIC); firmware contains only trampolines and memory operation support (LWR/LWL/SWR), no software decompression algorithm. API strings are symbol table entries only. Encrypted overlay is timezone database, not decompression engine. Extended executable region 1 (546 functions) contains module loader, HCE callbacks, I43 monitor but NO decompression implementation. Region 2 (10MB, entropy 7.93) is encrypted. Region 3 has only 6 functions. Main ELF has only InflateStreamData.c memory ops. CRC32 polynomial absent. Magic bytes are data artifacts."
+  }
+}

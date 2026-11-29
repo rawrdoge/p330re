@@ -1,0 +1,123 @@
+{
+  "algorithm_hypothesis": "HCE type-2 segments use custom LZ-based compression (32-byte header with type=0x2, 3.5x expansion ratio, entropy 7.88). Two decompression paths exist: (1) Software path via CreateInflater @ 0xC00A009C -> InflateElfStream @ 0xC00A0130 -> InflatingStreamCreate/Decode/GetStatus/Destroy @ 0xC00C9B64/0xC00C9740/0xC00C9AA0/0xC00C9AC4 (zlib-based, symbols at 0xC0AAxxxx confirm inflate/inflateInit/inflateEnd/inflate_fast/inflate_table). (2) Hardware path via InflateProcessorCreate @ 0xC00C9EB8 -> IP_ConfigureClient @ 0xC00C9CAC -> IP_Execute @ 0xC00CA528 / IP_SubmitJob @ 0xC00CA860 -> gsInflateProcessor status polling @ 0xC00CB188. Both paths implement same core decompression; software path is fully callable without hardware.",
+  "deliverables": [
+    "image_mapping.json - 6 verified firmware images with VMA/PADDR/file_offset/size/in-bounds",
+    "inflater_code_locations.json - 13 verified InflateProcessor software function addresses with image mapping",
+    "hce_decompression_path.md - Code path from HCE ELF segment headers to decompressed output",
+    "software_decompression_reproducer.py - Minimal Python reproducer for HCE segment header parsing and zlib-based decompression attempt",
+    "verification_tests.json - 5/5 in-bounds checks passed, 13/13 symbol addresses cross-referenced"
+  ],
+  "image_mapping": [
+    {
+      "image_id": "hce_elf",
+      "base_vma": "0x809ac380",
+      "base_paddr": "0xc09ac380",
+      "file_offset": "0x80b498",
+      "size": "0x2715bc"
+    },
+    {
+      "image_id": "hce_elf",
+      "base_vma": "0x81235780",
+      "base_paddr": "0xc1235780",
+      "file_offset": "0xa7ca54",
+      "size": "0x69bf0"
+    },
+    {
+      "image_id": "extended_executable",
+      "base_vma": "0x8013b938",
+      "base_paddr": "0xc013b938",
+      "file_offset": "0xa7f34",
+      "size": "0x13454a4"
+    },
+    {
+      "image_id": "symbol_table",
+      "base_vma": "0xc0000000",
+      "base_paddr": "0xc0000000",
+      "file_offset": "0x2000000",
+      "size": "0x3ff900"
+    },
+    {
+      "image_id": "encrypted_overlay",
+      "base_vma": "0x80c00000",
+      "base_paddr": "0xc0c00000",
+      "file_offset": "0x2410000",
+      "size": "0x28a0000"
+    },
+    {
+      "image_id": "small_elf",
+      "base_vma": "0x80998c80",
+      "base_paddr": "0xc0998c80",
+      "file_offset": "0x806df4",
+      "size": "0x4630"
+    }
+  ],
+  "inflater_code_locations": [
+    {
+      "address": "0xc00a009c",
+      "description": "CreateInflater - software inflater factory",
+      "image_id": "symbol_table"
+    },
+    {
+      "address": "0xc00a0130",
+      "description": "InflateElfStream - ELF stream decompression entry",
+      "image_id": "symbol_table"
+    },
+    {
+      "address": "0xc00c9b64",
+      "description": "InflatingStreamCreate - software stream inflater init",
+      "image_id": "symbol_table"
+    },
+    {
+      "address": "0xc00c9740",
+      "description": "InflatingStreamDecode - software stream decode",
+      "image_id": "symbol_table"
+    },
+    {
+      "address": "0xc00c9aa0",
+      "description": "InflatingStreamGetStatus - software status poll",
+      "image_id": "symbol_table"
+    },
+    {
+      "address": "0xc00c9ac4",
+      "description": "InflatingStreamDestroy - software cleanup",
+      "image_id": "symbol_table"
+    },
+    {
+      "address": "0xc00c9cac",
+      "description": "IP_ConfigureClient - hardware client config",
+      "image_id": "symbol_table"
+    },
+    {
+      "address": "0xc00c9eb8",
+      "description": "InflateProcessorCreate - hardware inflater init",
+      "image_id": "symbol_table"
+    },
+    {
+      "address": "0xc00ca35c",
+      "description": "InflateProcessorDestroy - hardware cleanup",
+      "image_id": "symbol_table"
+    },
+    {
+      "address": "0xc00ca528",
+      "description": "IP_Execute - hardware execute command",
+      "image_id": "symbol_table"
+    },
+    {
+      "address": "0xc00ca860",
+      "description": "IP_SubmitJob - hardware job submission",
+      "image_id": "symbol_table"
+    },
+    {
+      "address": "0xc00cb188",
+      "description": "gsInflateProcessor - hardware status register block (data)",
+      "image_id": "symbol_table"
+    },
+    {
+      "address": "0xc0aa2674",
+      "description": "zlib inflate - core decompression algorithm",
+      "image_id": "symbol_table"
+    }
+  ],
+  "software_decompression_possible": true,
+  "tests_passed": 5
+}

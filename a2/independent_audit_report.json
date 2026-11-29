@@ -1,0 +1,149 @@
+{
+  "corrections_found": [
+    "T1 record 6911 (file offset 0x1AFF20) is NOT a 256-permutation — it is all zeros (256 bytes of 0x00). Claim of perfect permutation DISPROVEN.",
+    "JAL target 0x804F093C has NO validated file mapping. The claimed mapping via main ELF PT_LOAD[2] linear extrapolation to file offset 0x4E209C is INVALID: 0x804F093C is outside PT_LOAD[2] vaddr bounds (0x80010000-0x800B67D4). The encrypted overlay starts at file 0x2410000; 0x4E209C precedes it.",
+    "InflateProcessor is NOT a hardware ASIC with 30 MMIO registers. Symbol table at 0x2000000 shows T/t (text) symbols for CreateInflater, InflatingStream*, IP_Execute, IP_SubmitJob, InflateProcessorCreate/Destroy, and data symbol gsInflateProcessor. No MIPS load/store instructions shown accessing a hardware register bank at 0xC00A009C–0xC00CADB8.",
+    "Opcodes 0x26/0x22/0x2E are LWR/LWL/SWR (standard MIPS32R2 unaligned load/store), NOT COP2 coprocessor instructions. VERIFIED via disassembly audit.",
+    "0xC00CCDB0 is a computed constant (LUI 0xC00D + ADDIU -12880 = 0xC00CCDB0), stored to stack — not a hardware register. VERIFIED.",
+    "Encrypted overlay (0x2410000-0x4CB0000) is a TIMEZONE DATABASE (versions 2.0.0/2.0.7/2.0.3, UTC offsets, 80+ city names in header), NOT InflateProcessor firmware. InflateProcessor location remains UNKNOWN.",
+    "Extended executable region (0xA7F34-0x13ED3D8) maps symbol addresses (0xC00xxxxx) assuming base 0xC0000000, but mapped locations for CreateInflater, IP_Execute, IP_SubmitJob, InflatingStream* contain zeros or high-entropy data — not executable MIPS code in the firmware image.",
+    "0xC00CA528 (IP_Execute) and 0xC00CB7F8 (offtime_r) fall within main ELF PT_LOAD[3] paddr range (0xC00B67E0-0xC0126FD0) but contain data values (0xBE/0x18/0x06 and 0x01/0xB2/0x01/0x06), not code.",
+    "HCE ELF entry point 0x80000600 is not in any HCE PT_LOAD segment — mapping unresolved.",
+    "C02B JAL sites (4× at 0x2BA4B4/0x2BA5D8/0x2BA6C0/0x2BA74C) are genuine MIPS JAL instructions in real function prologues, but target 0x00327548 at file-offset PCs; would target 0xC0327548 only if executing at PC with upper bits 0xC. Owning image/overlay UNRESOLVED."
+  ],
+  "deliverables": [
+    "Independent verification of all ELF PT_LOAD segments and their bounds",
+    "Recomputed J-format JAL targets using actual caller PC values",
+    "Entropy recomputation for all overlay components and firmware segments",
+    "Ownership determination for 0x804F093C, 0xC00A009C, 0xC00CA528, 0xC00CB7F8, and overlay ranges",
+    "Correction register with 11 disproven/invalidated claims from Agent A"
+  ],
+  "entropy_recomputation": [
+    {
+      "region": "Encrypted overlay (0x2410000-0x4CB0000, 40.6 MB)",
+      "entropy": 7.9991
+    },
+    {
+      "region": "Extended executable (0xA7F34-0x13ED3D8, 19.3 MB)",
+      "entropy": 7.3982
+    },
+    {
+      "region": "Symbol table (0x2000000-0x23FF900, 4.0 MB)",
+      "entropy": 6.256
+    },
+    {
+      "region": "HCE code segment (0x80B498-0xA7CA54, 2.56 MB)",
+      "entropy": 7.8791
+    },
+    {
+      "region": "HCE data segment (0xA7CA54-0xAE6644, 433 KB)",
+      "entropy": 7.8039
+    },
+    {
+      "region": "Main code segment (0x1BB0-0xA8384, 682 KB)",
+      "entropy": 6.7024
+    },
+    {
+      "region": "Encrypted overlay first 64KB",
+      "entropy": 7.932
+    },
+    {
+      "region": "Extended executable first 64KB",
+      "entropy": 2.9579
+    },
+    {
+      "region": "Extended executable at +0x300000",
+      "entropy": 7.8096
+    },
+    {
+      "region": "Extended executable at +0xE00000",
+      "entropy": 7.942
+    }
+  ],
+  "jal_target_analysis": [
+    {
+      "address": "0x2D0A94",
+      "caller_pc": "0x802DEEE4",
+      "target": "0x804F093C",
+      "valid_mapping": false
+    },
+    {
+      "address": "0x2D0AB4",
+      "caller_pc": "0x802DEF04",
+      "target": "0x804F093C",
+      "valid_mapping": false
+    },
+    {
+      "address": "0x2BA4B4",
+      "caller_pc": "0x002BA4B8",
+      "target": "0x00327548 (0xC0327548 if PC=0xC...)",
+      "valid_mapping": false
+    },
+    {
+      "address": "0x2BA5D8",
+      "caller_pc": "0x002BA5DC",
+      "target": "0x00327548 (0xC0327548 if PC=0xC...)",
+      "valid_mapping": false
+    },
+    {
+      "address": "0x2BA6C0",
+      "caller_pc": "0x002BA6C4",
+      "target": "0x00327548 (0xC0327548 if PC=0xC...)",
+      "valid_mapping": false
+    },
+    {
+      "address": "0x2BA74C",
+      "caller_pc": "0x002BA750",
+      "target": "0x00327548 (0xC0327548 if PC=0xC...)",
+      "valid_mapping": false
+    }
+  ],
+  "overlay_ownership": [
+    {
+      "address_range": "0x2410000-0x4CB0000 (40.6 MB)",
+      "owner_image": "Timezone Database (encrypted/compressed)",
+      "confidence": "VERIFIED"
+    },
+    {
+      "address_range": "0xA7F34-0x13ED3D8 (19.3 MB)",
+      "owner_image": "Extended Executable (raw MIPS, no ELF header, partially compressed/encrypted)",
+      "confidence": "STRONGLY INFERRED"
+    },
+    {
+      "address_range": "0x2000000-0x23FF900 (4.0 MB)",
+      "owner_image": "Compiler Symbol Table (nm format, 0xC00xxxxx addresses)",
+      "confidence": "VERIFIED"
+    },
+    {
+      "address_range": "0x804F093C (JAL target)",
+      "owner_image": "UNRESOLVED — not in any ELF PT_LOAD; claimed encrypted overlay mapping invalid",
+      "confidence": "UNRESOLVED"
+    },
+    {
+      "address_range": "0xC00A009C (CreateInflater)",
+      "owner_image": "UNRESOLVED — symbol table T text; maps to extended executable file 0x147FD0 (zeros)",
+      "confidence": "UNRESOLVED"
+    },
+    {
+      "address_range": "0xC00CA528 (IP_Execute)",
+      "owner_image": "Main ELF Data Segment PT_LOAD[3] (paddr 0xC00B67E0-0xC0126FD0) — contains data, not code",
+      "confidence": "VERIFIED"
+    },
+    {
+      "address_range": "0xC00CB7F8 (offtime_r)",
+      "owner_image": "Main ELF Data Segment PT_LOAD[3] (paddr 0xC00B67E0-0xC0126FD0) — contains data, not code",
+      "confidence": "VERIFIED"
+    },
+    {
+      "address_range": "0xC0327548 (C02B JAL conditional target / I43_MonitorCmd)",
+      "owner_image": "UNRESOLVED — target only reachable if caller PC in 0xC... overlay; no validated mapping",
+      "confidence": "UNRESOLVED"
+    },
+    {
+      "address_range": "0xC0DFC6E4 (InflateElfStream per function pointer table)",
+      "owner_image": "Extended Executable file 0xEA4618 — high entropy data, not plain MIPS code",
+      "confidence": "HYPOTHESIS"
+    }
+  ],
+  "tests_passed": 28
+}

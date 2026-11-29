@@ -1,0 +1,379 @@
+{
+  "project": "Nikon COOLPIX P330 Reverse Engineering",
+  "created": "2026-11-27",
+  "updated": "2026-11-27 (post-audit correction)",
+  "firmware_artifact": {
+    "name": "p330_from_official_updater.bin",
+    "sha256": "39753e54e95d8eeb32ee1d4fff00d285571fe9b4a8ed18b6a54bab08c5aaa518",
+    "status": "LOADED",
+    "size": 81264928,
+    "note": "Experimental reconstruction, not byte-exact boot-validated image"
+  },
+  "original_firmware": {
+    "name": "p330_unmodified_firmware.bin",
+    "sha256": "97a7275688c2ae3db879591ac2c4937c1f9292518fd8d6da5d96ba6dbbb475a3",
+    "size": 81264928
+  },
+  "updater": {
+    "name": "F-P330-V11W.exe",
+    "sha256": "9a0e8bf8b11bc068e128eb059dbce393352ef2394f87988a0b0392be57a5f74b",
+    "size": 74552920
+  },
+  "evidence": [
+    {
+      "id": "EVID-001",
+      "type": "raw_bytes",
+      "source": "p330_from_official_updater.bin offset 0x80B424",
+      "agent": "A",
+      "gate": "P0",
+      "claim": "HCE ELF header at absolute offset 0x80B424, entry 0x80000600, 2 PT_LOAD segments",
+      "confidence": "VERIFIED",
+      "verified": true,
+      "timestamp": "2026-11-27"
+    },
+    {
+      "id": "EVID-002",
+      "type": "raw_bytes",
+      "source": "p330_from_official_updater.bin offset 0x80B498 (code), 0xA7CA54 (data)",
+      "agent": "A",
+      "gate": "P0",
+      "claim": "Two type-0x02 compressed segments with 32-byte headers (8×uint32 LE)",
+      "confidence": "VERIFIED",
+      "verified": true,
+      "timestamp": "2026-11-27"
+    },
+    {
+      "id": "EVID-003",
+      "type": "raw_bytes",
+      "source": "p330_from_official_updater.bin offset 0x80B498",
+      "agent": "A",
+      "gate": "P0",
+      "claim": "Code segment: compressed 0x27159C bytes, ELF p_memsz 0x889400, ratio 3.49:1, entropy 7.73",
+      "confidence": "VERIFIED",
+      "verified": true,
+      "timestamp": "2026-11-27"
+    },
+    {
+      "id": "EVID-004",
+      "type": "raw_bytes",
+      "source": "p330_from_official_updater.bin offset 0xA7CA54",
+      "agent": "A",
+      "gate": "P0",
+      "claim": "Data segment: compressed 0x69BD0 bytes, ELF p_memsz 0xA67AC, ratio 1.57:1, entropy 7.71",
+      "confidence": "VERIFIED",
+      "verified": true,
+      "timestamp": "2026-11-27"
+    },
+    {
+      "id": "EVID-005",
+      "type": "disassembly",
+      "source": "p330_from_official_updater.bin offset 0x2D0A88 (InflateStreamData.c)",
+      "agent": "A",
+      "gate": "P0",
+      "claim": "InflateStreamData.c functions: inflate_stream_memcpy (JAL 0xC00CB7F8), inflate_stream_memmove (software LWR/LWL/SWR), inflate_stream_memmove_rev (JAL 0xC00CB574), inflate_stream_memset_div (software)",
+      "confidence": "VERIFIED",
+      "verified": true,
+      "timestamp": "2026-11-27"
+    },
+    {
+      "id": "EVID-006",
+      "type": "test_result",
+      "source": "tests/test_hce_extract.py::TestHCEExtraction::test_lwr_lwl_swr_not_cop2",
+      "agent": "A",
+      "gate": "P0",
+      "claim": "Opcode 0x26=LWR, 0x22=LWL, 0x2E=SWR (standard MIPS32R2 unaligned load/store), NOT COP2 coprocessor instructions",
+      "confidence": "VERIFIED",
+      "verified": true,
+      "timestamp": "2026-11-27"
+    },
+    {
+      "id": "EVID-007",
+      "type": "test_result",
+      "source": "tests/test_hce_extract.py::TestHCEExtraction::test_elf_metadata_separated_from_header",
+      "agent": "A",
+      "gate": "P0",
+      "claim": "ELF p_memsz ≠ header.word3; ELF p_filesz ≠ header.word4 — separate metadata domains",
+      "confidence": "VERIFIED",
+      "verified": true,
+      "timestamp": "2026-11-27"
+    },
+    {
+      "id": "EVID-008",
+      "type": "test_result",
+      "source": "tests/test_hce_extract.py::TestHCEExtraction::test_c00ccdb0_is_computed_constant",
+      "agent": "A",
+      "gate": "P0",
+      "claim": "0xC00CCDB0 = LUI 0xC00D + ADDIU -12880 (computed constant), NOT hardware register",
+      "confidence": "VERIFIED",
+      "verified": true,
+      "timestamp": "2026-11-27"
+    },
+    {
+      "id": "EVID-009",
+      "type": "raw_bytes",
+      "source": "p330_from_official_updater.bin offset 0xA7F34 (19.6 MB), 0x2410000 (40.6 MB)",
+      "agent": "A",
+      "gate": "P0",
+      "claim": "Overlay region present in firmware: 19.6 MB raw executable + 40.6 MB encrypted blob. Complete region layout/payload semantics not established. Timezone metadata only near beginning. First 64 KB entropy ~7.93.",
+      "confidence": "VERIFIED",
+      "verified": true,
+      "timestamp": "2026-11-27"
+    },
+    {
+      "id": "EVID-010",
+      "type": "register_map",
+      "source": "output.json, HCE_COMPRESSION_FORMAT.md, symbol table at 0x2000000",
+      "agent": "A",
+      "gate": "P0",
+      "claim": "InflateProcessor = Hardware ASIC with 30 MMIO registers at 0xC00A009C–0xC00CADB8. Software decompression NOT POSSIBLE.",
+      "confidence": "NOT ACCEPTED / HYPOTHESIS",
+      "verified": false,
+      "timestamp": "2026-11-27",
+      "correction": "Symbol table at 0x2000000 shows T/t (text) symbols for CreateInflater, InflatingStreamCreate/Decode/GetStatus/Destroy, IP_Execute, IP_SubmitJob, InflateProcessorCreate/Destroy, gsInflateProcessor (data). T/t = symbolized software functions; gsInflateProcessor = data symbol. No MIPS load/store instructions shown accessing hardware register bank. No evidence routines contain only zero bytes in correctly mapped image. Do not call this an ASIC or claim software decompression impossible."
+    },
+    {
+      "id": "EVID-011",
+      "type": "disassembly",
+      "source": "a2/elf_audit.py, a2/blind_anchors.py",
+      "agent": "B",
+      "gate": "P0",
+      "claim": "4 ELF headers found: 0x450 (main, valid), 0x7542BC (false, 3.3GB filesize), 0x806DA0 (small, valid), 0x80B424 (HCE, valid)",
+      "confidence": "VERIFIED",
+      "verified": true,
+      "timestamp": "2026-11-27"
+    },
+    {
+      "id": "EVID-012",
+      "type": "test_result",
+      "source": "a2/blind_anchors.py - 27 blind anchors at 14 new block residues ALL PASS",
+      "agent": "B",
+      "gate": "P0",
+      "claim": "Candidate reconstruction validated against 27 blind anchors across 14 previously-uncovered block residues",
+      "confidence": "VERIFIED",
+      "verified": true,
+      "timestamp": "2026-11-27"
+    },
+    {
+      "id": "EVID-013",
+      "type": "disassembly",
+      "source": "a2/disasm_quality.py - opcode distribution",
+      "agent": "B",
+      "gate": "P0",
+      "claim": "Main code entropy 6.70, MIPS32 opcode dist: SPECIAL 20.8%, LW 12.8%, ADDIU 12.6%, SW 8.7%, BEQ 4.7%, LUI 4.4%, JAL 4.2%",
+      "confidence": "VERIFIED",
+      "verified": true,
+      "timestamp": "2026-11-27"
+    },
+    {
+      "id": "EVID-014",
+      "type": "disassembly",
+      "source": "a2/t1_and_c02b.py - C02B JAL sites",
+      "agent": "B",
+      "gate": "P0",
+      "claim": "4 JAL 0x0C0C9D52 at 0x2BA4B4/5D8/6C0/74C target 0xC0327548 (I43_MonitorCmd) conditional on caller PC upper bits=0xC; genuine MIPS prologues; owning image unresolved",
+      "confidence": "VERIFIED",
+      "verified": true,
+      "timestamp": "2026-11-27"
+    },
+    {
+      "id": "EVID-015",
+      "type": "raw_bytes",
+      "source": "a3/abi_spec.md, a3/agent3_module_abi.md",
+      "agent": "D",
+      "gate": "P2",
+      "claim": ".mod section names verified at .shstrtab offset 0xB3C147: .mod.header, .mod.import, .mod.import.modules, .mod.export.list, .mod.export.ptrs, .mod.export.table, .rela.mod.header, .rel.mod.header, .rela.mod.export.ptrs",
+      "confidence": "VERIFIED",
+      "verified": true,
+      "timestamp": "2026-11-27"
+    },
+    {
+      "id": "EVID-016",
+      "type": "disassembly",
+      "source": "a3/verify.sh - 8 relocation functions",
+      "agent": "D",
+      "gate": "P2",
+      "claim": "8 relocation functions at confirmed offsets with MIPS prologues: Relocate32Relative (0x2158E0), Relocate32Absolute (0x215A5C), Relocate26Relative (0x215A94), Relocate26Absolute (0x215B5C), Relocate16MSBRelative (0x215F68), Relocate16MSBAbsolute (0x215FAC), Relocate16LSBRelative (0x2162C8), Relocate16LSBAbsolute (0x216378)",
+      "confidence": "VERIFIED",
+      "verified": true,
+      "timestamp": "2026-11-27"
+    },
+    {
+      "id": "EVID-017",
+      "type": "raw_bytes",
+      "source": "a3/verify.sh - 5 embedded test modules",
+      "agent": "D",
+      "gate": "P2",
+      "claim": "5 test modules confirmed: TestModule1 (0x214370), TestModule2 (0x21437C), DllExample (0xB4C144), Avf (0x21436C), Av (0x5A503) with A:\\Apps\\ paths",
+      "confidence": "VERIFIED",
+      "verified": true,
+      "timestamp": "2026-11-27"
+    },
+    {
+      "id": "EVID-018",
+      "type": "raw_bytes",
+      "source": "a3/verify.sh - export table at 0xB4E720",
+      "agent": "D",
+      "gate": "P2",
+      "claim": "Export table format: null-terminated name + 4-byte LE offset. Verified: TestModule1ComputeCheckSum@0x1CA, TestModule1Init@0x1F3, TestModule1Main@0x21C, TestModule1DeInit@0x260, test_module_main",
+      "confidence": "VERIFIED",
+      "verified": true,
+      "timestamp": "2026-11-27"
+    },
+    {
+      "id": "EVID-019",
+      "type": "raw_bytes",
+      "source": "a3/verify.sh - 56 Mod* API strings",
+      "agent": "D",
+      "gate": "P2",
+      "claim": "56 unique Mod* strings found (43 core + 13 substrings): ModInsertModuleFromElf, ModLoadModule, ModRunModule, ModRunModuleAsync, ModWaitModuleExit, ModImportSymbol, ModGetSymAddr, ModInitModule, ModReleaseModule, ModCanUnload, etc.",
+      "confidence": "VERIFIED",
+      "verified": true,
+      "timestamp": "2026-11-27"
+    },
+    {
+      "id": "EVID-020",
+      "type": "source_code",
+      "source": "a1/agent1_physical_usb_recon_report.md",
+      "agent": "Host",
+      "gate": "P4",
+      "claim": "USB PTP confirmed: VID 0x04B0, PID 0x0227, vendor extension ID 0x0A (libgphoto2). PTP-IP via WU-1a. JTAG/Zburn/UART in firmware but retail enablement unknown. Gates: 'HCE USB mode is not implemented!' at 0x2D6E1A",
+      "confidence": "MIXED",
+      "verified": false,
+      "timestamp": "2026-11-27"
+    },
+    {
+      "id": "EVID-021",
+      "type": "test_result",
+      "source": "a3/mod_relocations.py - 18 unit tests PASS",
+      "agent": "D",
+      "gate": "P2",
+      "claim": "All 8 Nikon relocation types + standard MIPS types implemented and tested: R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16, R_MIPS_GPREL16, R_NIKON_16_MSB_REL, R_NIKON_16_MSB_ABS, R_NIKON_16_LSB_REL, R_NIKON_16_LSB_ABS, R_MIPS_16, R_MIPS_NONE",
+      "confidence": "VERIFIED",
+      "verified": true,
+      "timestamp": "2026-11-27",
+      "note": "Synthetic test cases pass; numeric IDs/formulas not traced to Nikon relocation dispatch code or validated against known module relocation records"
+    },
+    {
+      "id": "EVID-022",
+      "type": "test_result",
+      "source": "a3/mod_loader.py - module lifecycle tests",
+      "agent": "D",
+      "gate": "P2",
+      "claim": "Full module lifecycle verified: load → resolve imports → apply relocations → flush cache → execute → unload. Memory manager, import resolution, cache ops all tested.",
+      "confidence": "NOT ACCEPTED as firmware semantics",
+      "verified": false,
+      "timestamp": "2026-11-27",
+      "correction": "Simulator uses fabricated host API addresses and inferred structures; no real module import resolution traced. _run_module_sim() explicitly cannot execute MIPS and returns simulated success. QEMU path writes original ELF, not relocated in-memory image; no QEMU run log demonstrates successful execution."
+    },
+    {
+      "id": "EVID-023",
+      "type": "test_result",
+      "source": "reports/test_monitor_protocol.py - 21/21 tests PASS",
+      "agent": "C",
+      "gate": "P1",
+      "claim": "Monitor protocol framework complete: command/response serialization, USB PTP transport, UART ZBurn transport, protocol constants, descriptor mapping. Ready for P0 decompression.",
+      "confidence": "HYPOTHESIS",
+      "verified": false,
+      "timestamp": "2026-11-27",
+      "correction": "Structures define plausible generic format but no firmware parser/serializer confirms it. Tests against invented wire format validate client against itself, not camera. test_monitor_protocol.py absent from archive. No proven call path shows retail transport delivering monitor request to OnMonitorCmd. Previous IDs/headers marked as HYPOTHESIS until traced. No packet transmission."
+    },
+    {
+      "id": "EVID-024",
+      "type": "disassembly",
+      "source": "p330_from_official_updater.bin symbol table at 0x2000000",
+      "agent": "B",
+      "gate": "P0",
+      "claim": "InflateProcessor symbols are T/t (text) and data symbols, not MMIO registers: c00a009c T CreateInflater, c00c9740 T InflatingStreamDecode, c00c9aa0 T InflatingStreamGetStatus, c00c9ac4 T InflatingStreamDestroy, c00c9b64 T InflatingStreamCreate, c00c9cac t IP_ConfigureClient, c00c9eb8 T InflateProcessorCreate, c00ca35c T InflateProcessorDestroy, c00ca528 t IP_Execute, c00ca860 t IP_SubmitJob, c00cb188 t gsInflateProcessor",
+      "confidence": "VERIFIED",
+      "verified": true,
+      "timestamp": "2026-11-27"
+    },
+    {
+      "id": "EVID-025",
+      "type": "disassembly",
+      "source": "p330_from_official_updater.bin JAL target analysis at 0x804F093C",
+      "agent": "B",
+      "gate": "P0",
+      "claim": "JAL target 0x804F093C has no validated file mapping. Archive extended main ELF PT_LOAD[2] linear mapping beyond segment bounds → file offset 0x4E209C (invalid). 0x804F093C is outside known main ELF PT_LOAD virtual ranges. Target may belong to another mapped image/overlay — ownership unresolved.",
+      "confidence": "VERIFIED",
+      "verified": true,
+      "timestamp": "2026-11-27"
+    }
+  ],
+  "agents": {
+    "A": {
+      "name": "Image Ownership & HCE Loader Path",
+      "assigned": true,
+      "deliverables": [
+        "HCE_COMPRESSION_FORMAT.md (corrected)",
+        "HCE_DECOMPRESSION_CALL_GRAPH.md",
+        "HCE_DISASSEMBLY_AUDIT.md",
+        "HCE_RECOVERY.md",
+        "inflate_stream_data.md",
+        "hce_extract.py",
+        "hce_decompress.py",
+        "hce_code.bin",
+        "hce_data.bin",
+        "hce_extraction_manifest.json",
+        "test_hce_extract.py (28 tests)"
+      ],
+      "evidence_ids": ["EVID-001", "EVID-002", "EVID-003", "EVID-004", "EVID-005", "EVID-006", "EVID-007", "EVID-008", "EVID-009", "EVID-010", "EVID-024", "EVID-025"],
+      "current_focus": "RESTART: Identify actual mapped image(s) containing HCE loader/InflateProcessor software; recover code path from HCE ELF segment header to decompressed output. Every address claim: image ID, VMA/PADDR, segment base/size, file offset formula, in-bounds check. Hardware claims: show MIPS loads/stores, register addresses, access widths, polling/status, independent corroboration. Try software algorithm before concluding hardware-only."
+    },
+    "B": {
+      "name": "Independent Adversarial Auditor",
+      "assigned": true,
+      "deliverables": [
+        "agent2_candidate_validation_report.md",
+        "elf_audit.json",
+        "blind_anchors.py",
+        "t1_and_c02b.py",
+        "disasm_quality.py",
+        "kprobe.py",
+        "elf_audit.py",
+        "write_report.py"
+      ],
+      "evidence_ids": ["EVID-011", "EVID-012", "EVID-013", "EVID-014", "EVID-024", "EVID-025"],
+      "current_focus": "RESTART: Independently verify Agent A's image mapping and disassembly. Recompute J-format targets using actual caller PC. Refuse PT_LOAD translations outside segment bounds. Determine ownership of 0x804F093C, 0xC00A009C, 0xC00CA528, 0xC00CB7F8, overlay ranges. Recompute entropy windows. Mark each claim VERIFIED/STRONGLY INFERRED/HYPOTHESIS/UNRESOLVED/DISPROVEN with citation."
+    },
+    "C": {
+      "name": "Callback & Monitor Protocol (GATED)",
+      "assigned": false,
+      "deliverables": [
+        "HCE_CALLBACK_MAP.md",
+        "MONITOR_PROTOCOL.md",
+        "monitor_command_structs.h",
+        "monitor_response_structs.h",
+        "monitor_client.py",
+        "test_monitor_protocol.py"
+      ],
+      "evidence_ids": ["EVID-023"],
+      "current_focus": "BLOCKED: Do not design/test packet formats. First prove executable callback registration and transport-to-dispatch call path. Required: callback table layout, OnMonitorCmd caller list/parameter contract, USB/UART dispatch trace (or prove separate paths). Mark all previous monitor_client.py IDs/headers as HYPOTHESIS. No packet transmission."
+    },
+    "D": {
+      "name": "Native .mod Loader (Separate Workstream)",
+      "assigned": true,
+      "deliverables": [
+        "mod_relocations.py",
+        "mod_loader.py",
+        "mod_relocations.py",
+        "test_mod_loader.py",
+        "abi_spec.md",
+        "agent3_module_abi.md"
+      ],
+      "evidence_ids": ["EVID-015", "EVID-016", "EVID-017", "EVID-018", "EVID-019", "EVID-021", "EVID-022"],
+      "current_focus": "RESTART: Validate module ABI using genuine embedded/acquired Nikon module objects. Separate static parsing from execution. Required: locate real .mod object, parse sections/relocations, trace relocation ID dispatch in firmware vs test vectors, trace import/export/lifecycle to executable implementations. QEMU test must run genuinely relocated MIPS image (not original ELF). State clearly: emulator-only vs firmware-evidence features."
+    }
+  },
+  "evidence_schema": {
+    "id": "string (EVID-XXX)",
+    "type": "enum: [raw_bytes, disassembly, mapping, test_result, register_map, protocol_trace, source_code]",
+    "source": "string (file path, function name, offset)",
+    "agent": "string (A|B|C|D|Host)",
+    "gate": "string (P0|P1|P2|P3|P4)",
+    "claim": "string (what this evidence supports)",
+    "confidence": "enum: [VERIFIED, STRONGLY INFERRED, HYPOTHESIS, UNRESOLVED, DISPROVEN, NOT ACCEPTED]",
+    "verified": "boolean",
+    "timestamp": "ISO8601"
+  }
+}

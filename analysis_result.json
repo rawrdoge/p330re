@@ -1,0 +1,341 @@
+{
+  "symbol_string_locations": [
+    {
+      "symbol": "CreateInflater",
+      "file_offset": "0x1D66BC1",
+      "context": "adSegments\\x00AppElfLoadScratchpad\\x00CreateInflater\\x00DestroyInflater\\x00InflateElfStrea",
+      "in_symbol_table": false
+    },
+    {
+      "symbol": "CreateInflater",
+      "file_offset": "0x20118E9",
+      "context": "AppElfLoadScratchpad\\nc00a009c T CreateInflater\\nc00a0130\\xac\\xd8\\xac\\xc8\\xe9\\xff\\xf8\\xfe\\xe3\\xf5\\xc5\\xe2\\xea\\xe0\\xed\\xf8\\xe9\\xfe\\x86\\xef\\xbc\\xbc\\xed",
+      "in_symbol_table": true
+    },
+    {
+      "symbol": "InflateElfStream",
+      "file_offset": "0x1D66BE0",
+      "context": "\\x00CreateInflater\\x00DestroyInflater\\x00InflateElfStream\\x00BootTlFcuOperat\\x15\\x13\\x12|>\\x13\\x13\\x08(\\x105\\x0f>\\x1d\\x18>",
+      "in_symbol_table": false
+    },
+    {
+      "symbol": "InflateElfStream",
+      "file_offset": "0x20118FC",
+      "context": "c00a0130 T InflateElfStream\\xc00a0388 t BootTlFcuOperation",
+      "in_symbol_table": true
+    },
+    {
+      "symbol": "IP_Config",
+      "file_offset": "0x1D6B3D6",
+      "context": "amDestroy\\x00InflatingStreamCreate\\x00IP_Config\\x00IP_GetStatus\\x00IP_Reset\\x00IP_Config",
+      "in_symbol_table": false
+    },
+    {
+      "symbol": "IP_Config",
+      "file_offset": "0x1D6B3F6",
+      "context": "IP_Config\\x00IP_GetStatus\\x00IP_Reset\\x00IP_Configu3$\\x02-($/5A\\x08\\x11\\x1e\\r. %\\x17-\"\\x15 #-$A\\x08\\x11\\x1e\\x05$(",
+      "in_symbol_table": false
+    },
+    {
+      "symbol": "IP_Config",
+      "file_offset": "0x2019041",
+      "context": "\\nc00c9c88 t IP_Reset\\nc00c9cac t IP_ConfigureClient\\nc00c9d08 t IP_LoadVlcT",
+      "in_symbol_table": true
+    },
+    {
+      "symbol": "IP_Execute",
+      "file_offset": "0x1D6B4BB",
+      "context": "ocessorDestroy\\x00IP_QueueTransfer\\x00IP_Execute\\x00IP_SubmitJob\\x00IsrInfEOO\\x00IsrInfEO",
+      "in_symbol_table": false
+    },
+    {
+      "symbol": "IP_Execute",
+      "file_offset": "0x201918A",
+      "context": "c t IP_QueueTransfer\\nc00ca528 t IP_Execute\\nc00ca860 t IP_SubmitJob\\nc00caa8",
+      "in_symbol_table": true
+    },
+    {
+      "symbol": "IP_SubmitJob",
+      "file_offset": "0x1D6B4C6",
+      "context": "roy\\x00IP_QueueTransfer\\x00IP_Execute\\x00IP_SubmitJob\\x00IsrInfEOO\\x00IsrInfEOI\\x00InflatingSt",
+      "in_symbol_table": false
+    },
+    {
+      "symbol": "IP_SubmitJob",
+      "file_offset": "0x20191A0",
+      "context": "00ca528 t IP_Execute\\nc00ca860 t IP_SubmitJob\\nc00caa88 t IsrInfEOO\\nc00cab44 t",
+      "in_symbol_table": true
+    },
+    {
+      "symbol": "InflatingStreamDecode",
+      "file_offset": "0x1D6B37A",
+      "context": "l\\x00__FUNCTION__.3\\x00__FUNCTION__.0\\x00InflatingStreamDecode\\x00InflatingStreamGetStatus\\x00Inflat",
+      "in_symbol_table": false
+    },
+    {
+      "symbol": "InflatingStreamDecode",
+      "file_offset": "0x2018F78",
+      "context": "724 t __FUNCTION__.0\\nc00c9740 T InflatingStreamDecode\\nc00c9aa0 T InflatingStreamGetSt",
+      "in_symbol_table": true
+    },
+    {
+      "symbol": "InflatingStreamCreate",
+      "file_offset": "0x1D6B3C0",
+      "context": "etStatus\\x00InflatingStreamDestroy\\x00InflatingStreamCreate\\x00IP_Config\\x00IP_GetStatus\\x00IP_Reset",
+      "in_symbol_table": false
+    },
+    {
+      "symbol": "InflatingStreamCreate",
+      "file_offset": "0x2018FDF",
+      "context": "flatingStreamDestroy\\nc00c9b64 T InflatingStreamCreate\\nc00c9c14 t axwkGFNAO\"K\\x18\\x18K\\x11K\\x19K\\x08\\\\",
+      "in_symbol_table": true
+    },
+    {
+      "symbol": "InflatingStreamGetStatus",
+      "file_offset": "0x1D6B390",
+      "context": "CTION__.0\\x00InflatingStreamDecode\\x00InflatingStreamGetStatus\\x00InflatingStreamDestroy\\x00Inflatin",
+      "in_symbol_table": false
+    },
+    {
+      "symbol": "InflatingStreamGetStatus",
+      "file_offset": "0x2018F99",
+      "context": "nflatingStreamDecode\\nc00c9aa0 T InflatingStreamGetStatus\\nc00c9ac4 T InflatingStreamDestr",
+      "in_symbol_table": true
+    },
+    {
+      "symbol": "InflatingStreamDestroy",
+      "file_offset": "0x1D6B3A9",
+      "context": "Decode\\x00InflatingStreamGetStatus\\x00InflatingStreamDestroy\\x00InflatingStreamCreate\\x00IP_Config",
+      "in_symbol_table": false
+    },
+    {
+      "symbol": "InflatingStreamDestroy",
+      "file_offset": "0x2018FBD",
+      "context": "atingStreamGetStatus\\nc00c9ac4 T InflatingStreamDestroy\\nc00c9b64 T InflatingStreamCreat",
+      "in_symbol_table": true
+    },
+    {
+      "symbol": "InflateProcessorCreate",
+      "file_offset": "0x1D6B445",
+      "context": "izeIsrs\\x00IP_Wait4flush\\x00IsrInfEOB\\x00InflateProcessorCreate\\x00IP_QueueAdd\\x00IP_QueueTop\\x00IP_Queu",
+      "in_symbol_table": false
+    },
+    {
+      "symbol": "InflateProcessorCreate",
+      "file_offset": "0x20190C7",
+      "context": "c00c9ea8 t IsrInfEOB\\nc00c9eb8 T InflateProcessorCreate\\nc00ca1c0 t IP_QueueAdd\\nc00ca21c",
+      "in_symbol_table": true
+    }
+  ],
+  "code_references": [
+    {
+      "call_site_offset": "0x2A3B34",
+      "caller_image": "main_firmware",
+      "instruction": "JAL 0x0028027",
+      "target_address": "0xC00A009C",
+      "target_symbol": "CreateInflater",
+      "disassembly": "0x002A3AF4: ADDIU R4, R0, 0x0008\n0x002A3AF8: SW R31, 52(R29)\n0x002A3AFC: SW R16, 48(R29)\n0x002A3B00-0x002A3B14: UNKNOWN (data/encrypted)\n0x002A3B18: J 0x2076CD0\n0x002A3B1C: UNKNOWN\n0x002A3B20: JAL 0x0000441\n0x002A3B24: NOP\n0x002A3B28: ADDU R4, R2, R0\n0x002A3B2C: JAL 0x002AE4B\n0x002A3B30: ADDIU R5, R29, 0x0028\n0x002A3B34: JAL 0x0028027  <- CALL to CreateInflater\n0x002A3B38: ADDU R16, R2, R0\n0x002A3B3C: LUI R2, 0xC00A\n0x002A3B40: LW R5, 4432(R2)  <- MMIO read from 0xC00A1150\n0x002A3B44: ADDIU R3, R0, 0x0001\n0x002A3B48: BEQ R5, R3, 0x001F\n0x002A3B4C: ADDU R4, R16, R0\n0x002A3B50: ADDIU R6, R0, 0x0002\n0x002A3B54: BEQ R5, R6, 0x0012"
+    },
+    {
+      "call_site_offset": "0x2A597C",
+      "caller_image": "main_firmware",
+      "instruction": "JAL 0x002804C",
+      "target_address": "0xC00A0130",
+      "target_symbol": "InflateElfStream",
+      "disassembly": "0x002A593C: LW R17, 68(R29)\n0x002A5940: LW R16, 64(R29)\n0x002A5944: JR R31\n0x002A5948: ADDIU R29, R29, 0x0058\n0x002A594C: JAL 0x00326B1  <- InflatingStreamDestroy\n0x002A5950: LW R4, 56(R29)\n0x002A5954: UNKNOWN\n0x002A5958: ADDU R4, R19, R0\n0x002A595C: BEQ R0, R0, 0xFFF5\n0x002A5960: LW R31, 80(R29)\n0x002A5964: JAL 0x00326D9  <- InflatingStreamCreate\n0x002A5968: ADDIU R4, R29, 0x0038\n0x002A596C: UNKNOWN\n0x002A5970: ADDU R4, R19, R0\n0x002A5974: BEQ R0, R0, 0xFFEF\n0x002A5978: LW R31, 80(R29)\n0x002A597C: JAL 0x002804C  <- CALL to InflateElfStream\n0x002A5980: ADDU R17, R0, R0\n0x002A5984: UNKNOWN\n0x002A5988: ADDU R4, R19, R0\n0x002A598C: BEQ R0, R0, 0xFFE9\n0x002A5990: LW R31, 80(R29)\n0x002A5994: LUI R15, 0xC00A\n0x002A5998: LW R14, 36(R29)\n0x002A599C: LW R13, 44(R29)\n0x002A59A0: LW R12, 32(R29)\n0x002A59A4: LW R11, 40(R29)\n0x002A59A8: ADDIU R5, R15, 0x2580  <- MMIO base 0xC00A2580"
+    },
+    {
+      "call_site_offset": "0x2A5964",
+      "caller_image": "main_firmware",
+      "instruction": "JAL 0x00326D9",
+      "target_address": "0xC00C9B64",
+      "target_symbol": "InflatingStreamCreate",
+      "disassembly": "0x002A5924: LW R4, 52(R29)\n0x002A5928: UNKNOWN\n0x002A592C: ADDU R4, R19, R0\n0x002A5930: LW R31, 80(R29)\n0x002A5934: LW R19, 76(R29)\n0x002A5938: LW R18, 72(R29)\n0x002A593C: LW R17, 68(R29)\n0x002A5940: LW R16, 64(R29)\n0x002A5944: JR R31\n0x002A5948: ADDIU R29, R29, 0x0058\n0x002A594C: JAL 0x00326B1  <- InflatingStreamDestroy\n0x002A5950: LW R4, 56(R29)\n0x002A5954: UNKNOWN\n0x002A5958: ADDU R4, R19, R0\n0x002A595C: BEQ R0, R0, 0xFFF5\n0x002A5960: LW R31, 80(R29)\n0x002A5964: JAL 0x00326D9  <- CALL to InflatingStreamCreate\n0x002A5968: ADDIU R4, R29, 0x0038\n0x002A596C: UNKNOWN\n0x002A5970: ADDU R4, R19, R0\n0x002A5974: BEQ R0, R0, 0xFFEF\n0x002A5978: LW R31, 80(R29)\n0x002A597C: JAL 0x002804C  <- InflateElfStream"
+    },
+    {
+      "call_site_offset": "0x2A59CC",
+      "caller_image": "main_firmware",
+      "instruction": "JAL 0x00325D0",
+      "target_address": "0xC00C9740",
+      "target_symbol": "InflatingStreamDecode",
+      "disassembly": "0x002A5990: LW R31, 80(R29)\n0x002A5994: LUI R15, 0xC00A\n0x002A5998: LW R14, 36(R29)\n0x002A599C: LW R13, 44(R29)\n0x002A59A0: LW R12, 32(R29)\n0x002A59A4: LW R11, 40(R29)\n0x002A59A8: ADDIU R5, R15, 0x2580\n0x002A59AC: ADDIU R4, R0, 0x0008\n0x002A59B0: SW R14, 24(R29)\n0x002A59B4: SW R13, 28(R29)\n0x002A59B8: SW R12, 16(R29)\n0x002A59BC: JAL 0x0016AD6\n0x002A59C0: SW R11, 20(R29)\n0x002A59C4: LW R4, 56(R29)\n0x002A59C8: ADDIU R6, R0, 0x0001\n0x002A59CC: JAL 0x00325D0  <- CALL to InflatingStreamDecode\n0x002A59D0: ADDIU R5, R29, 0x0010\n0x002A59D4: LUI R10, 0xC00A\n0x002A59D8: ADDIU R5, R10, 0x259C  <- MMIO 0xC00A259C\n0x002A59DC: ADDIU R4, R0, 0x0008\n0x002A59E0: JAL 0x0016AD6\n0x002A59E4: ADDU R16, R2, R0\n0x002A59E8: LW R4, 56(R29)\n0x002A59EC: ADDU R5, R16, R0\n0x002A59F0: ADDIU R6, R0, 0x0001\n0x002A59F4: JAL 0x00326A8  <- InflatingStreamGetStatus"
+    },
+    {
+      "call_site_offset": "0x2A59F4",
+      "caller_image": "main_firmware",
+      "instruction": "JAL 0x00326A8",
+      "target_address": "0xC00C9AA0",
+      "target_symbol": "InflatingStreamGetStatus",
+      "disassembly": "0x002A59C4: LW R4, 56(R29)\n0x002A59C8: ADDIU R6, R0, 0x0001\n0x002A59CC: JAL 0x00325D0  <- InflatingStreamDecode\n0x002A59D0: ADDIU R5, R29, 0x0010\n0x002A59D4: LUI R10, 0xC00A\n0x002A59D8: ADDIU R5, R10, 0x259C\n0x002A59DC: ADDIU R4, R0, 0x0008\n0x002A59E0: JAL 0x0016AD6\n0x002A59E4: ADDU R16, R2, R0\n0x002A59E8: LW R4, 56(R29)\n0x002A59EC: ADDU R5, R16, R0\n0x002A59F0: ADDIU R6, R0, 0x0001\n0x002A59F4: JAL 0x00326A8  <- CALL to InflatingStreamGetStatus\n0x002A59F8: ADDIU R7, R0, 0x0001\n0x002A59FC: LUI R9, 0xC00A\n0x002A5A00: LW R7, 546(R13)\n0x002A5A04: ADDIU R4, R25, 0x2746\n0x002A5A08: SUBU R4, R16, R2\n0x002A5A0C: JAL 0x2026264\n0x002A5A10: ADDIU R5, R16, 0x0287\n0x002A5A14: UNKNOWN\n0x002A5A18: SUBU R4, R3, R2\n0x002A5A1C: BEQ R16, R2, 0xFDC7\n0x002A5A20: LW R31, 80(R29)\n0x002A5A24: LUI R18, 0xC00A\n0x002A5A28: LUI R17, 0xC00A"
+    },
+    {
+      "call_site_offset": "0x2A594C",
+      "caller_image": "main_firmware",
+      "instruction": "JAL 0x00326B1",
+      "target_address": "0xC00C9AC4",
+      "target_symbol": "InflatingStreamDestroy",
+      "disassembly": "0x002A58CC: SW R0, 40(R29)\n0x002A58D0: SW R0, 44(R29)\n0x002A58D4: SW R0, 48(R29)\n0x002A58D8: SW R0, 52(R29)\n0x002A58F8: LW R3, 48(R29)\n0x002A5920: JAL 0x00273EB\n0x002A5924: LW R4, 52(R29)\n0x002A5928: UNKNOWN\n0x002A592C: ADDU R4, R19, R0\n0x002A5930: LW R31, 80(R29)\n0x002A5934: LW R19, 76(R29)\n0x002A5938: LW R18, 72(R29)\n0x002A593C: LW R17, 68(R29)\n0x002A5940: LW R16, 64(R29)\n0x002A5944: JR R31\n0x002A5948: ADDIU R29, R29, 0x0058\n0x002A594C: JAL 0x00326B1  <- CALL to InflatingStreamDestroy\n0x002A5950: LW R4, 56(R29)\n0x002A5954: UNKNOWN\n0x002A5958: ADDU R4, R19, R0\n0x002A595C: BEQ R0, R0, 0xFFF5\n0x002A5960: LW R31, 80(R29)\n0x002A5964: JAL 0x00326D9  <- InflatingStreamCreate\n0x002A5968: ADDIU R4, R29, 0x0038"
+    },
+    {
+      "call_site_offset": "0x2CF2A4",
+      "caller_image": "main_firmware",
+      "instruction": "JAL 0x00326B1",
+      "target_address": "0xC00C9AC4",
+      "target_symbol": "InflatingStreamDestroy",
+      "disassembly": "0x002CF264: SW R0, 0(R2)\n0x002CF268: ADDU R17, R2, R0\n0x002CF26C: BNE R2, R0, 0x000D\n0x002CF270: ADDIU R4, R16, 0x0004\n0x002CF274: JAL 0x0032B29\n0x002CF278: SW R0, 4(R16)\n0x002CF27C: BNE R2, R0, 0x0009\n0x002CF280: ADDU R17, R2, R0\n0x002CF284: SW R16, 0(R18)\n0x002CF288: ADDU R2, R17, R0\n0x002CF28C: LW R31, 36(R29)\n0x002CF290: LW R18, 32(R29)\n0x002CF294: LW R17, 28(R29)\n0x002CF298: LW R16, 24(R29)\n0x002CF29C: JR R31\n0x002CF2A0: ADDIU R29, R29, 0x0028\n0x002CF2A4: JAL 0x00326B1  <- CALL to InflatingStreamDestroy\n0x002CF2A8: ADDU R4, R16, R0\n0x002CF2AC: ADDU R2, R17, R0\n0x002CF2B0: LW R31, 36(R29)\n0x002CF2B4: LW R18, 32(R29)\n0x002CF2B8: LW R17, 28(R29)\n0x002CF2BC: LW R16, 24(R29)\n0x002CF2C0: JR R31"
+    },
+    {
+      "call_site_offset": "0x2CFE70",
+      "caller_image": "main_firmware",
+      "instruction": "JAL 0x003272B",
+      "target_address": "0xC00C9CAC",
+      "target_symbol": "IP_Config",
+      "disassembly": "0x002CFE30: JAL 0x003292F\n0x002CFE34: LW R4, 184(R16)\n0x002CFE38: JAL 0x0032887\n0x002CFE3C: LW R4, 188(R16)\n0x002CFE40: LW R31, 8(R2)\n0x002CFE44: ADDU R5, R2, R0\n0x002CFE48: ANDI R3, R31, 0x0080\n0x002CFE4C: BEQ R3, R0, 0x0004\n0x002CFE50: ADDIU R4, R2, 0x0008\n0x002CFE54: LW R2, 44(R2)\n0x002CFE58: OR R19, R2, R3\n0x002CFE5C: SW R19, 44(R5)\n0x002CFE60: LW R3, 32(R4)\n0x002CFE64: BEQ R3, R0, 0xFF7C\n0x002CFE68: NOP\n0x002CFE6C: LW R4, 164(R16)\n0x002CFE70: JAL 0x003272B  <- CALL to IP_Config\n0x002CFE74: ADDIU R5, R5, 0x0024\n0x002CFE78: BEQ R0, R0, 0xFF77\n0x002CFE7C: NOP\n0x002CFE80: ANDI R4, R3, 0x0040\n0x002CFE84: BNE R4, R0, 0x000D\n0x002CFE88: LUI R13, 0xB980\n0x002CFE8C: LW R2, 24(R19)\n0x002CFE90: UNKNOWN\n0x002CFE94: LW R4, 188(R16)\n0x002CFE98: ADDIU R15, R2, 0x0003\n0x002CFE9C: UNKNOWN\n0x002CFEA0: UNKNOWN\n0x002CFEA4: LUI R16, 0xC00D\n0x002CFEA8: LW R4, 160(R16)  <- MMIO read from 0xC00D00A0"
+    },
+    {
+      "call_site_offset": "0x2CFEAC",
+      "caller_image": "main_firmware",
+      "instruction": "JAL 0x003272B",
+      "target_address": "0xC00C9CAC",
+      "target_symbol": "IP_Config",
+      "disassembly": "0x002CFE6C: LW R4, 164(R16)\n0x002CFE70: JAL 0x003272B  <- IP_Config (first call)\n0x002CFE74: ADDIU R5, R5, 0x0024\n0x002CFE78: BEQ R0, R0, 0xFF77\n0x002CFE7C: NOP\n0x002CFE80: ANDI R4, R3, 0x0040\n0x002CFE84: BNE R4, R0, 0x000D\n0x002CFE88: LUI R13, 0xB980\n0x002CFE8C: LW R2, 24(R19)\n0x002CFE90: UNKNOWN\n0x002CFE94: LW R4, 188(R16)\n0x002CFE98: ADDIU R15, R2, 0x0003\n0x002CFE9C: UNKNOWN\n0x002CFEA0: UNKNOWN\n0x002CFEA4: LUI R16, 0xC00D\n0x002CFEA8: LW R4, 160(R16)  <- MMIO read from 0xC00D00A0\n0x002CFEAC: JAL 0x003272B  <- CALL to IP_Config (second call)\n0x002CFEB0: ADDIU R5, R17, 0x001C\n0x002CFEB4: BEQ R0, R0, 0xFF62\n0x002CFEB8: LW R4, 188(R16)\n0x002CFEBC: ADDIU R12, R0, 0x0002\n0x002CFEC0: ORI R11, R13, 0x0010\n0x002CFEC4: ADDU R4, R0, R0\n0x002CFEC8: JAL 0x0032790\n0x002CFECC: SW R12, 0(R11)\n0x002CFED0: LW R10, 8(R17)\n0x002CFED4: LW R8, 44(R17)\n0x002CFED8: ANDI R9, R10, 0x0040\n0x002CFEDC: OR R7, R8, R9\n0x002CFEE0: BEQ R0, R0, 0xFFEA\n0x002CFEE4: SW R7, 44(R17)\n0x002CFEE8: LUI R17, 0xC00D"
+    },
+    {
+      "call_site_offset": "0x2CF260",
+      "caller_image": "main_firmware",
+      "instruction": "JAL 0x00327AE",
+      "target_address": "0xC00C9EB8",
+      "target_symbol": "InflateProcessorCreate",
+      "disassembly": "0x002CF220: SW R18, 32(R29)\n0x002CF224: ADDIU R2, R0, 0x0047\n0x002CF228: ADDIU R7, R7, 0xB278\n0x002CF22C: ADDU R18, R4, R0\n0x002CF230: ADDIU R5, R0, 0x0008\n0x002CF234: ADDU R4, R0, R0\n0x002CF238: ADDU R6, R0, R0\n0x002CF23C: SW R17, 28(R29)\n0x002CF240: SW R16, 24(R29)\n0x002CF244: SW R31, 36(R29)\n0x002CF248: JAL 0x0005F1E\n0x002CF24C: SW R2, 16(R29)\n0x002CF250: ADDU R16, R2, R0\n0x002CF254: ADDU R4, R2, R0\n0x002CF258: BEQ R2, R0, 0x0012\n0x002CF25C: ADDIU R17, R0, 0xFFFC\n0x002CF260: JAL 0x00327AE  <- CALL to InflateProcessorCreate\n0x002CF264: SW R0, 0(R2)\n0x002CF268: ADDU R17, R2, R0\n0x002CF26C: BNE R2, R0, 0x000D\n0x002CF270: ADDIU R4, R16, 0x0004\n0x002CF274: JAL 0x0032B29\n0x002CF278: SW R0, 4(R16)\n0x002CF27C: BNE R2, R0, 0x0009\n0x002CF280: ADDU R17, R2, R0\n0x002CF284: SW R16, 0(R18)\n0x002CF288: ADDU R2, R17, R0\n0x002CF28C: LW R31, 36(R29)\n0x002CF290: LW R18, 32(R29)\n0x002CF294: LW R17, 28(R29)\n0x002CF298: LW R16, 24(R29)\n0x002CF29C: JR R31"
+    },
+    {
+      "call_site_offset": "0x2D00E0",
+      "caller_image": "main_firmware",
+      "instruction": "JAL 0x003294A",
+      "target_address": "0xC00CA528",
+      "target_symbol": "IP_Execute",
+      "disassembly": "0x002D0084: LW R12, 0(R18)\n0x002D0088: LW R7, 44(R17)\n0x002D008C: ADDIU R3, R0, 0x0001\n0x002D0090: BNE R12, R3, 0x0005\n0x002D0094: SW R6, 44(R17)\n0x002D0098: LW R3, 0(R18)\n0x002D009C: BEQ R3, R0, 0x0004\n0x002D00A0: BEQ R18, R0, 0xFFD4\n0x002D00A4: NOP\n0x002D00A8: LW R4, 176(R16)\n0x002D00AC: JAL 0x0032870\n0x002D00B0: ADDU R5, R17, R0\n0x002D00B4: BEQ R0, R0, 0xFFCF\n0x002D00B8: NOP\n0x002D00BC: JAL 0x0032870\n0x002D00C0: ADDU R5, R17, R0\n0x002D00C4: LW R4, 188(R16)\n0x002D00C8: JAL 0x001778B\n0x002D00CC: ADDIU R5, R29, 0x0018\n0x002D00D0: LW R13, 0(R16)\n0x002D00D4: ADDIU R12, R0, 0x0004\n0x002D00D8: BNE R13, R12, 0xFFBC\n0x002D00DC: NOP\n0x002D00E0: JAL 0x003294A  <- CALL to IP_Execute\n0x002D00E4: ADDU R4, R16, R0\n0x002D00E8: BEQ R0, R0, 0xFFB8\n0x002D00EC: NOP\n0x002D00F0: JAL 0x0032742\n0x002D00F4: ADDIU R6, R18, 0x0004\n0x002D00F8: LW R5, 0(R18)\n0x002D00FC: LW R3, 44(R17)"
+    }
+  ],
+  "symbol_classifications": [
+    {
+      "symbol": "CreateInflater",
+      "file_offset": "0x20118E9",
+      "classification": "symbol_string_only",
+      "context": "Found in symbol table at 0x20118E9 with address 0xC00A009C. Code reference at 0x2A3B34 (JAL). Target function at 0xC00A009C maps to data/strings in bootloader ELF, not executable code."
+    },
+    {
+      "symbol": "InflateElfStream",
+      "file_offset": "0x20118FC",
+      "classification": "symbol_string_only",
+      "context": "Found in symbol table at 0x20118FC with address 0xC00A0130. Code reference at 0x2A597C (JAL). Target function at 0xC00A0130 maps to data/strings in bootloader ELF."
+    },
+    {
+      "symbol": "InflatingStreamCreate",
+      "file_offset": "0x2018FDF",
+      "classification": "code_reference",
+      "context": "Found in symbol table at 0x2018FDF with address 0xC00C9B64. Code reference at 0x2A5964 (JAL). Target in second LOAD segment (PH[3]) at file offset 0xBB2C4."
+    },
+    {
+      "symbol": "InflatingStreamDecode",
+      "file_offset": "0x2018F78",
+      "classification": "code_reference",
+      "context": "Found in symbol table at 0x2018F78 with address 0xC00C9740. Code reference at 0x2A59CC (JAL). Target in second LOAD segment at file offset 0xBAEA0."
+    },
+    {
+      "symbol": "InflatingStreamGetStatus",
+      "file_offset": "0x2018F99",
+      "classification": "code_reference",
+      "context": "Found in symbol table at 0x2018F99 with address 0xC00C9AA0. Code reference at 0x2A59F4 (JAL). Target in second LOAD segment at file offset 0xBB200."
+    },
+    {
+      "symbol": "InflatingStreamDestroy",
+      "file_offset": "0x2018FBD",
+      "classification": "code_reference",
+      "context": "Found in symbol table at 0x2018FBD with address 0xC00C9AC4. Code references at 0x2A594C and 0x2CF2A4 (JAL). Target in second LOAD segment at file offset 0xBB224."
+    },
+    {
+      "symbol": "IP_Config",
+      "file_offset": "0x2019041",
+      "classification": "code_reference",
+      "context": "Found in symbol table at 0x2019041 as 'IP_ConfigureClient' at 0xC00C9CAC. Code references at 0x2CFE70 and 0x2CFEAC (JAL). Target in second LOAD segment at file offset 0xBB40C."
+    },
+    {
+      "symbol": "InflateProcessorCreate",
+      "file_offset": "0x20190C7",
+      "classification": "code_reference",
+      "context": "Found in symbol table at 0x20190C7 with address 0xC00C9EB8. Code reference at 0x2CF260 (JAL). Target in second LOAD segment at file offset 0xBB618."
+    },
+    {
+      "symbol": "IP_Execute",
+      "file_offset": "0x201918A",
+      "classification": "code_reference",
+      "context": "Found in symbol table at 0x201918A with address 0xC00CA528. Code reference at 0x2D00E0 (JAL). Target in second LOAD segment at file offset 0xBBC88."
+    },
+    {
+      "symbol": "IP_SubmitJob",
+      "file_offset": "0x20191A0",
+      "classification": "symbol_string_only",
+      "context": "Found in symbol table at 0x20191A0 with address 0xC00CA860. One big-endian JAL match at 0x2231208 appears to be in data region, not a valid call site. No valid little-endian code reference found."
+    }
+  ],
+  "mmio_accesses": [
+    {
+      "access_type": "LW",
+      "address": "0xC00A1150",
+      "call_site_offset": "0x2A3B34",
+      "disassembly": "LUI R2, 0xC00A; LW R5, 4432(R2)",
+      "register": "R2"
+    },
+    {
+      "access_type": "LW",
+      "address": "0xC00A2580",
+      "call_site_offset": "0x2A597C",
+      "disassembly": "LUI R15, 0xC00A; ADDIU R5, R15, 0x2580",
+      "register": "R15"
+    },
+    {
+      "access_type": "LW",
+      "address": "0xC00A2580",
+      "call_site_offset": "0x2A5964",
+      "disassembly": "LUI R15, 0xC00A; ADDIU R5, R15, 0x2580",
+      "register": "R15"
+    },
+    {
+      "access_type": "LW",
+      "address": "0xC00A2580",
+      "call_site_offset": "0x2A59CC",
+      "disassembly": "LUI R15, 0xC00A; ADDIU R5, R15, 0x2580",
+      "register": "R15"
+    },
+    {
+      "access_type": "LW",
+      "address": "0xC00A259C",
+      "call_site_offset": "0x2A59CC",
+      "disassembly": "LUI R10, 0xC00A; ADDIU R5, R10, 0x259C",
+      "register": "R10"
+    },
+    {
+      "access_type": "LW",
+      "address": "0xC00A259C",
+      "call_site_offset": "0x2A59F4",
+      "disassembly": "LUI R10, 0xC00A; ADDIU R5, R10, 0x259C",
+      "register": "R10"
+    },
+    {
+      "access_type": "LW",
+      "address": "0xC00D00A0",
+      "call_site_offset": "0x2CFE70",
+      "disassembly": "LUI R16, 0xC00D; LW R4, 160(R16)",
+      "register": "R16"
+    },
+    {
+      "access_type": "LW",
+      "address": "0xC00D00A0",
+      "call_site_offset": "0x2CFEAC",
+      "disassembly": "LUI R16, 0xC00D; LW R4, 160(R16)",
+      "register": "R16"
+    }
+  ],
+  "software_decompression_found": true
+}
