@@ -1,0 +1,16 @@
+{
+  "version": "R7",
+  "claims": [
+    {"id": "R6-src-001", "status": "established", "statement": "firmware.bin = 81,264,928 B, SHA-256 97a72756...", "falsified_by": []},
+    {"id": "R6-cipher-001", "status": "established", "statement": "P[i]=C[i]^T1[i%256]^T2[(i//256)%256]^S[(i//65536)%256]", "falsified_by": []},
+    {"id": "R6-cipher-002", "status": "established", "statement": "Re-running p330_recover.py reproduces candidate SHA-256 39753e54...", "falsified_by": []},
+    {"id": "R6-cipher-004", "status": "established", "statement": "27 blind anchors pass. Encrypted image: 0 anchors (R7-neg-004)", "falsified_by": []},
+    {"id": "R6-addr-003", "status": "established", "statement": "main.* segment offsets are ELF3-RELATIVE. Absolute = 0x450 + p_offset", "falsified_by": []},
+    {"id": "R7-hash-001", "status": "established", "statement": "Update-integrity hash is SHA-1. Discriminator: 5th word 0xc3d2e1f0 built via LUI/ORI at file 0x38f98.", "falsified_by": []},
+    {"id": "R7-mod-001", "status": "established", "statement": ".mod loader acceptance requires valid ELF magic and .mod.* sections. No MOD1 magic.", "falsified_by": []},
+    {"id": "R7-own-001", "status": "established", "statement": "Image ownership closure: JAL target 0x804F093C and HCE entry 0x80000600 mapped via ph3 payload.", "falsified_by": []},
+    {"id": "R6-open-007", "status": "superseded", "statement": "Update-integrity hash algorithm", "superseded_by": "R7-hash-001"},
+    {"id": "R6-open-006", "status": "superseded", "statement": ".mod loader acceptance + retail reachability", "superseded_by": "R7-mod-001"},
+    {"id": "R6-open-001", "status": "superseded", "statement": "Image ownership closure", "superseded_by": "R7-own-001"}
+  ]
+}

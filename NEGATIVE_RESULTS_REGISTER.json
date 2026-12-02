@@ -1,0 +1,6 @@
+{
+  "R7-neg-004": {
+    "description": "encrypted image contains ZERO plaintext anchors",
+    "anchors_found": 0
+  }
+}
