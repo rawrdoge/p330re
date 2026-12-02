@@ -1,0 +1,28 @@
+{
+  "provenance": {
+    "pinned_strings_source": "p330_recover.py ANCHORS dict (read via actual execution this session, first 2000 chars)",
+    "elf_offsets_source": "R6-cipher-004 bootstrap (imported; host re-verification required)",
+    "search_only_source": "bootstrap string mentions; offsets/scale unverified -> presence-only, no offset assertion",
+    "status": "PARTIAL IMPORT: 6 of 24 pinned strings + 3 ELF headers + 5 search-only strings. Full 24-string set must be imported on host from archive/a2/blind_anchors.py; until then candidate-side counts are partial snapshots. The encrypted-side ZERO invariant is enforced over every anchor class present here regardless of partiality.",
+    "snapshot_note": "candidate counts are measured snapshots, not bounds; no threshold slack is implied"
+  },
+  "pinned_string_anchors": [
+    {"offset": 11048316, "string": "Copyright (c) 1996-2001 Express Logic Inc."},
+    {"offset": 1274422, "string": "OsServicesThreadX"},
+    {"offset": 21726608, "string": "Ver.0A.06.00.0E"},
+    {"offset": 12639009, "string": "Nikon/NextGen/Release/CW_N11/Os/OsServices"},
+    {"offset": 12650537, "string": "Nikon/NextGen/Release/CW_N11/Os/OsServices"},
+    {"offset": 13013057, "string": "Nikon/NextGen/Release/CW_N11/Os/OsServices"}
+  ],
+  "pinned_scale": "absolute file offset in candidate (32-byte header + payload alignment per p330_recover.py docstring)",
+  "elf_header_offsets": [1104, 8416672, 8434724],
+  "search_only_strings": [
+    "Hash verify success!",
+    "Received hash",
+    "Calculated hash",
+    "NTT DATA CCS Corporation",
+    "WHOLE WORLD"
+  ],
+  "absent_control_strings": ["ADP5046", "EN-EL12"],
+  "absent_control_encodings": ["ascii", "utf-16-le", "utf-16-be"]
+}
