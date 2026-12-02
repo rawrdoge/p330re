@@ -2,6 +2,24 @@
   "schema_version": 2,
   "round": "R8",
   "claims": [
+  {"id": "R8A-fix-001", "status": "established",
+     "statement": "Instrument defects in track_a_probe v1 found and fixed in v2: (a) cstr sliced to EOF-1 when no NUL in 64B (clamped); (b) symaddr returned None on first substring hit, risking false-absent for prefix-colliding names (now scans all occurrences); (c) TA-own-cb/TA-own-i43 reported 'member' label instead of measured bounds (now report [lo,addr,hi]); (d) ext-range provenance was unlabeled (now marked archive-derived/unverified). +2 synthetic self-tests. Byte-measured verdicts unchanged on re-run; 2 range checks reclassified as inference.",
+     "evidence": ["EVID-R8A-tracka"], "depends_on": ["R8A-sym","R8A-i43-callers"],
+     "falsifier": {"cmd": ["python3","scripts/track_a_probe.py"], "expect_rc": 0},
+     "review": {"status": "pending", "note": "v2 re-run on hash-pinned candidate pending on host; last real run rev2 62/62 (60 byte + 2 inference)"},
+     "falsified_by": []},
+    {"id": "R8A-ext-model", "status": "open", "priority": 2,
+     "statement": "ext region bounds (base_va 0x8013B938 @ file 0xA7F34, size 0x13454A4) are ARCHIVE-derived (ADDRESS_MAP.json), NOT byte-verified. TA-own-i43 and TA-ext-compressed interpretations are CONDITIONAL on this model. Acceptance: verify ext region header/bounds from bytes or locate the actual container; until then I43-in-ext is strongly-inferred, not established.",
+     "evidence": [], "depends_on": [], "falsified_by": []},
+    {"id": "R8A-cb-own", "status": "established",
+     "statement": "HCE callbacks On* (0xC0A7xxxx=KSEG0 0x80A7xxxx) fall inside HCE code runtime memsz [0x809AC380,0x81235780) whose bounds ARE byte-measured (TA-hce-code). This is range-membership inference over measured bounds -> callbacks belong to the DECOMPRESSED HCE code segment, not directly file-backed. Membership != ownership proof.",
+     "evidence": ["EVID-R8A-tracka"], "depends_on": ["R8A-hce-own","R8A-sym"],
+     "falsifier": {"cmd": ["python3","scripts/track_a_probe.py"], "expect_rc": 0},
+     "review": {"status": "pending"}, "falsified_by": []}
+  ],
+  "reclassify": [
+    {"check": "TA-own-i43", "from": "byte-pass", "to": "conditional-inference", "reason": "ext bounds archive-derived, unverified (R8A-ext-model)"},
+    {"check": "TA-own-cb", "from": "byte-pass", "to": "inference-over-measured-bounds", "reason": "membership != ownership; bounds byte-measured"}
     {"id": "R6-src-001", "status": "established",
      "statement": "p330_unmodified_firmware.bin = 81264928 B, SHA-256 97a7275688c2ae3db879591ac2c4937c1f9292518fd8d6da5d96ba6dbbb475a3",
      "evidence": ["EVID-R8-src-enc"], "depends_on": [],
