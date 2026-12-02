@@ -1,7 +1,7 @@
-# p330re — Nikon COOLPIX P330 Firmware Reverse Engineering
+# p330re —  Firmware Reverse Engineering
 
 A ledger-driven, evidence-over-authority reverse-engineering project targeting the
-Nikon COOLPIX P330 firmware. The program's real goal is **codec-free injection**:
+P330 firmware. The program's real goal is **codec-free injection**:
 running crafted code on the camera through its native `.mod` loader, without
 depending on VLC codec decompression semantics.
 
