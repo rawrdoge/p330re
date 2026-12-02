@@ -1,6 +1,10 @@
 {
+  "_generated": true,
+  "_generated_by": "scripts/re_groups.py cipher_negative_control (populated on host run)",
   "R7-neg-004": {
-    "description": "encrypted image contains ZERO plaintext anchors",
-    "anchors_found": 0
+    "status": "UNMEASURED",
+    "anchors_found_encrypted": null,
+    "evidence": "EVID-R8-neg-scan",
+    "note": "Hand-typed zeros are prohibited. This file is overwritten by the negative-control group with measured counts and source hashes; ledger_ci cross-checks it against the scan evidence."
   }
 }

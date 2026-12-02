@@ -1,5 +1,85 @@
 {
-  "R6-src-001": {
-    "sha256": "97a7275688c2ae3db879591ac2c4937c1f9292518fd8d6da5d96ba6dbbb475a3"
+  "EVID-R8-src-enc": {
+    "kind": "generated", "claims": ["R6-src-001"],
+    "source": {"path": "p330_unmodified_firmware.bin", "sha256_expected": "97a7275688c2ae3db879591ac2c4937c1f9292518fd8d6da5d96ba6dbbb475a3", "size_expected": 81264928},
+    "output": "reports/evidence/EVID-R8-src-enc.json",
+    "method": {"script": "scripts/re_groups.py", "group": "artifact_integrity"},
+    "expected": {"sha256": "97a7275688c2ae3db879591ac2c4937c1f9292518fd8d6da5d96ba6dbbb475a3", "size": 81264928},
+    "review": {"status": "pending"}
+  },
+  "EVID-R8-src-cand": {
+    "kind": "generated", "claims": ["R8-art-001"],
+    "source": {"path": "p330_from_official_updater.bin", "sha256_expected": "39753e54e95d8eeb32ee1d4fff00d285571fe9b4a8ed18b6a54bab08c5aaa518", "size_expected": 81264928},
+    "output": "reports/evidence/EVID-R8-src-cand.json",
+    "method": {"script": "scripts/re_groups.py", "group": "artifact_integrity"},
+    "expected": {"sha256": "39753e54e95d8eeb32ee1d4fff00d285571fe9b4a8ed18b6a54bab08c5aaa518", "size": 81264928},
+    "review": {"status": "pending"}
+  },
+  "EVID-R8-cipher-repro": {
+    "kind": "generated", "claims": ["R6-cipher-002"],
+    "source": {"path": "p330_unmodified_firmware.bin", "sha256_expected": "97a7275688c2ae3db879591ac2c4937c1f9292518fd8d6da5d96ba6dbbb475a3"},
+    "output": "reports/evidence/EVID-R8-cipher-repro.json",
+    "method": {"script": "p330_recover.py", "note": "executed as subprocess by cipher_reproduction; log at reports/logs/recover.log"},
+    "expected": {"recovered_sha256": "39753e54e95d8eeb32ee1d4fff00d285571fe9b4a8ed18b6a54bab08c5aaa518"},
+    "review": {"status": "pending"}
+  },
+  "EVID-R8-residual-model": {
+    "kind": "generated", "claims": ["R6-cipher-001"],
+    "source": {"path": "p330_unmodified_firmware.bin", "sha256_expected": "97a7275688c2ae3db879591ac2c4937c1f9292518fd8d6da5d96ba6dbbb475a3"},
+    "output": "reports/evidence/EVID-R8-residual-model.json",
+    "method": {"script": "scripts/re_groups.py", "fn": "residual_model", "note": "native full-image XOR-pattern constancy + b%256 periodicity; zone map for R6-open-004"},
+    "expected": {"blocks_constant_full": 1240, "blocks_total": 1240, "tail_constant": true, "delta_periodicity_matches": 1241, "delta_entries": 1241},
+    "review": {"status": "pending"}
+  },
+  "EVID-R8-t1-record": {
+    "kind": "generated", "claims": ["R6-cipher-003"],
+    "source": {"path": "p330_from_official_updater.bin", "sha256_expected": "39753e54e95d8eeb32ee1d4fff00d285571fe9b4a8ed18b6a54bab08c5aaa518", "range": [1769248, 1769504]},
+    "output": "reports/evidence/EVID-R8-t1-record.json",
+    "method": {"script": "scripts/re_groups.py", "group": "cipher_reproduction"},
+    "expected": {"candidate_record_all_zero": true, "encrypted_record_is_permutation": true},
+    "review": {"status": "pending"}
+  },
+  "EVID-R8-neg-scan": {
+    "kind": "generated", "claims": ["R7-neg-004"],
+    "source": {"path": "p330_unmodified_firmware.bin", "sha256_expected": "97a7275688c2ae3db879591ac2c4937c1f9292518fd8d6da5d96ba6dbbb475a3"},
+    "output": "reports/evidence/EVID-R8-neg-scan.json",
+    "method": {"script": "scripts/re_groups.py", "group": "cipher_negative_control", "note": "fresh scan every run; also regenerates NEGATIVE_RESULTS_REGISTER.json"},
+    "expected": {"enc_string_hits": 0, "enc_valid_elf_headers": 0},
+    "review": {"status": "pending"}
+  },
+  "EVID-R8-phdr-dump": {
+    "kind": "generated", "claims": ["R6-addr-003", "R6-img-006"],
+    "source": {"path": "p330_from_official_updater.bin", "sha256_expected": "39753e54e95d8eeb32ee1d4fff00d285571fe9b4a8ed18b6a54bab08c5aaa518", "range": [1104, 1300]},
+    "output": "reports/evidence/EVID-R8-phdr-dump.json",
+    "method": {"script": "scripts/re_groups.py", "group": "addr_map", "note": "native ELF32 parse at 0x450/0x806DA0/0x80B424; adjudication input for ph3 provenance/end"},
+    "expected": {},
+    "review": {"status": "pending", "note": "cross-check with pyelftools/LIEF by independent reviewer"}
+  },
+  "EVID-R8-addr-map": {
+    "kind": "generated", "claims": ["R8-own-001"],
+    "source": {"path": "scripts/addr_map.py", "sha256_expected": "HOST-PIN-ON-FIRST-RUN"},
+    "output": "reports/evidence/EVID-R8-addr-map.json",
+    "method": {"script": "scripts/re_groups.py", "group": "addr_map"},
+    "expected": {},
+    "review": {"status": "pending"},
+    "_note": "sha256_expected is intentionally unpinned: scripts are repo artifacts, not hash-pinned images. On first host run, replace HOST-PIN-ON-FIRST-RUN with sha256sum scripts/addr_map.py output; ledger_ci treats a non-hex placeholder as 'pin pending' and the generated-evidence freshness check (evid-fresh) will fail until pinned. This is deliberate: no fabricated hash."
+  },
+  "EVID-R8-mutations": {
+    "kind": "generated", "claims": [],
+    "source": {"path": "scripts/re_groups.py", "sha256_expected": "HOST-PIN-ON-FIRST-RUN"},
+    "output": "reports/evidence/EVID-R8-mutations.json",
+    "method": {"script": "scripts/re_groups.py", "group": "mutation_tests"},
+    "expected": {},
+    "review": {"status": "pending"}
+  },
+  "EVID-R8-hash-window": {
+    "kind": "static-excerpt", "claims": ["R8-hash-002"],
+    "source": {"path": "p330_from_official_updater.bin", "sha256_expected": "39753e54e95d8eeb32ee1d4fff00d285571fe9b4a8ed18b6a54bab08c5aaa518", "range": [233336, 233432]},
+    "excerpt_hex": "ffffe72400000dad0400c624f2ffe104040008252efd00104800b98f32100a3c4567083ccdef063cba98023c765449350123073589abc534fedc4334140089ac080087ac0c0085ac100083ac040080ac0800e003000080acd0ffbd272400b5af",
+    "scale": "absolute file offset in candidate; window base 0x38F78, length 0x60",
+    "provenance": "read via actual code_interpreter execution 2026-12-02 session (fw[0x38f98-0x20 : 0x38f98+0x40]); probe hash-window re-reads and re-decodes on host",
+    "method": {"script": "scripts/probes.py", "argv": ["hash-window"]},
+    "expected": {"excerpt_matches": true, "sha1_fifth_word_in_window": false, "jr_ra_at_0x38FC8": true},
+    "review": {"status": "pending", "note": "independent Capstone vs objdump/Ghidra disasm of same range required"}
   }
 }
